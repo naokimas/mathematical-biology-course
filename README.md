@@ -32,12 +32,12 @@ So this repository is incomplete for now. My goal is to share everything eventua
 | Homework | Covers sections | Shared |
 |---|---|---|
 | HW1 | 2 | not yet |
-| HW2 | 3 | not yet |
+| HW2 | 3 | [yes](homework/) |
 | HW3 | 4 and 5 | [yes](homework/) |
 | HW4 | 6 and 7 | [yes](homework/) |
 | HW5 | 9, 10, and 11 | [yes](homework/) |
 
-Several sections, and HW1–HW3, draw on S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd edition (CRC Press, 2015). HW1 and HW2 are not released for now. I will also post the syllabus later.
+Several sections, and HW1–HW3, draw on S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd edition (CRC Press, 2015). HW1 is not released for now. I will also post the syllabus later.
 
 ## Designed for the AI era
 
