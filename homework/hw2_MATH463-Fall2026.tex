@@ -1,0 +1,1566 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{ascmac}
+\usepackage[normalem]{ulem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\add}[1]{\textcolor{blue}{#1}}
+\newcommand{\del}[1]{\textcolor{red}{\sout{#1}}}
+
+\begin{document}
+
+\begin{center}
+\begin{large}
+\textbf{Homework \#2 --- MATH 463 (Mathematical Biology)\\
+Self-study problems with solutions\\
+Section 3: Higher-dimensional ODEs, linear stability analysis,
+limit cycles, numerical solutions}
+\end{large}
+\end{center}
+
+\begin{screen}
+\begin{itemize}
+\item Due 10/1/2026, \textbf{Thursday}, 11:59pm. Submit on Gradescope.
+\end{itemize}
+\end{screen}
+
+As in HW1, I generated this by Claude Opus 5.5.
+The problems are related to my section 3 lecture notes and the book by Steven H. Strogatz (``Nonlinear Dynamics and Chaos'', second edition, CRC Press, 2015),
+mainly Part II (Chapters 5--8) and Section 2.8.
+Then, I checked it with U-M Chat GPT first. Next, I verified it with my eyes. I needed to edit it a lot and ask ChatGPT to provide more extended solutions in many places. However, this procedure is still good.
+
+Problem 8 overlaps with section 4 (epidemic
+dynamics), which we are only covering right now, but it should be ok because the deadline is next Thursday.
+
+\begin{enumerate}
+
+\item Self-study \textbf{at least three} of the following problems. Submit your work, such as hand-written
+notes or typed notes, as a single pdf (yes, pdf).
+\begin{itemize}
+\item For other instructions and overarching goals of HW, see the face page of HW1.
+\item I am aware that some solutions are very long and therefore not suitable for the exam. No worries. Those problems are still good exercises.
+\end{itemize}
+
+\end{enumerate}
+
+\textbf{Reminders from linear algebra.} For a $2\times 2$
+matrix
+\[
+A=\begin{pmatrix}p&q\\r&s\end{pmatrix},
+\]
+the characteristic equation $\det(A-\lambda I)=0$ reads
+\[
+\lambda^2-\tau\lambda+\Delta=0,
+\qquad
+\tau=p+s,
+\qquad
+\Delta=ps-qr,
+\]
+so that
+\[
+\lambda_{1,2}
+=\frac{\tau\pm\sqrt{\tau^2-4\Delta}}{2},
+\qquad
+\lambda_1+\lambda_2=\tau,
+\qquad
+\lambda_1\lambda_2=\Delta.
+\]
+
+\newpage
+
+\section*{Problems}
+
+\subsection*{Problem 1. More on the Lotka--Volterra model}
+
+Consider the Lotka--Volterra model from the lecture notes,
+\[
+R'=aR-bRF,\qquad F'=-cF+dRF,
+\]
+where $R(t)$ is the number of rabbits, $F(t)$ is the number of foxes,
+and $a,b,c,d>0$. The lecture notes found the equilibria $(0,0)$ and
+$(c/d,a/b)$, and showed that the eigenvalues at $(c/d,a/b)$ are
+$\pm i\sqrt{ac}$.
+\begin{enumerate}[label=(\alph*)]
+\item Explain the biological meaning of each of the four terms, and why
+we assume $a,b,c,d>0$.
+\item Show that
+\[
+V(R,F)=dR-c\ln R+bF-a\ln F
+\]
+is a conserved quantity, that is,
+$\frac{d}{dt}V(R(t),F(t))=0$ along every trajectory with $R,F>0$.
+(Strogatz, Exercise 6.4.4(e), in dimensional form.)
+\item Eigenvalues with zero real part do not, by themselves, tell us
+what a nonlinear system does near an equilibrium. Use (b) to explain
+why the trajectories of the Lotka--Volterra model are nevertheless
+closed curves, so that $R(t)$ and $F(t)$ are periodic.
+\end{enumerate}
+
+\subsection*{Problem 2. Lotka--Volterra with a carrying capacity for the prey}
+
+Modify the Lotka--Volterra model so that, in the absence of foxes, the
+rabbits grow logistically:
+\[
+R'=aR\left(1-\frac{R}{K}\right)-bRF,
+\qquad
+F'=-cF+dRF,
+\]
+where $a,b,c,d,K>0$.
+\begin{enumerate}[label=(\alph*)]
+\item Find all equilibria with $R,F\geq 0$. Under what condition is
+there an equilibrium with both $R>0$ and $F>0$?
+\item Compute the Jacobian matrix, and determine the stability of
+$(0,0)$ and $(K,0)$.
+\item Show that the coexistence equilibrium $(R^*,F^*)$, whenever it
+exists, is asymptotically stable.
+\item In this part we distinguish two kinds of asymptotically stable
+equilibria of two-dimensional systems, illustrated in
+Figure~\ref{fig:nodespiral}.
+\begin{itemize}[leftmargin=1.5em]
+\item If both eigenvalues of the Jacobian are real and negative, the
+equilibrium is called a \textbf{stable node}. Nearby trajectories
+approach it without repeatedly winding around it. Unlike a stable
+spiral, its linearized dynamics does not exhibit decaying
+oscillations.
+\item If the eigenvalues are complex,
+$\lambda=\alpha\pm i\omega$, with $\alpha<0$ and $\omega\neq 0$, the
+equilibrium is called a \textbf{stable spiral}. Nearby trajectories
+wind around it while approaching it, so each variable typically shows
+damped (i.e., decaying) oscillations. In the linearized dynamics, their amplitude
+decays like $e^{\alpha t}$ and their period is approximately
+$2\pi/\lvert\omega\rvert$.
+\end{itemize}
+If the real parts are positive instead, one speaks of an unstable node
+or an unstable spiral, and the arrows in
+Figure~\ref{fig:nodespiral} are reversed.
+
+Now take $a=b=c=d=1$ and $K=5$. Find $(R^*,F^*)$ and the eigenvalues
+there. You can use a calculator. Is $(R^*,F^*)$ a stable node or a
+stable spiral? Describe how $R(t)$ and $F(t)$ behave in the long run.
+\item Regard $K$ as the bifurcation parameter. What kind of
+bifurcation happens at $K=c/d$?
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.75\textwidth]{figures/homework/hw2-node-spiral.png}
+\end{center}
+\caption{A stable node (left) and a stable spiral (right). Top:
+trajectories in the phase plane approaching the equilibrium (red dot).
+Bottom: $x(t)$ along one trajectory. These examples are the linear
+systems $x'=-2x+y$, $y'=x-2y$ (eigenvalues $-1$ and $-3$) and
+$x'=-0.3x-y$, $y'=x-0.3y$ (eigenvalues $-0.3\pm i$).}
+\label{fig:nodespiral}
+\end{figure}
+
+\subsection*{Problem 3. Rabbits versus sheep}
+
+Two species that compete for the same grass obey
+\[
+x'=x(3-2x-y),\qquad y'=y(2-x-y),
+\]
+with $x,y\geq 0$.
+\begin{enumerate}[label=(\alph*)]
+\item Interpret the terms. Which terms represent competition within a
+species, and which represent competition between species?
+\item Find all equilibria.
+\item Compute the Jacobian matrix and determine the stability of each
+equilibrium.
+\item What is the long-term outcome for an
+initial condition with $x(0)>0$ and $y(0)>0$?
+\item Redo (b) and (c) for Strogatz's textbook model
+$x'=x(3-x-2y)$, $y'=y(2-x-y)$, and compare the long-term outcomes of
+the two models.
+\item The two models differ only in which coefficient equals $2$.
+Explain, in terms of competition within versus between species, why
+one model leads to coexistence and the other does not.
+\end{enumerate}
+
+\subsection*{Problem 4. Equilibria of the CO$_2$ model}
+
+Recall the model
+\[
+\begin{aligned}
+X' &= Q_0+\lambda N-\alpha X-\lambda_1XF,\\
+N' &= sN\left(1-\frac{N}{L}\right)-\theta XN+\pi\phi NF,\\
+F' &= uF\left(1-\frac{F}{M}\right)-\phi NF+\pi_1\lambda_1XF,
+\end{aligned}
+\]
+where all parameters are positive.
+\begin{enumerate}[label=(\alph*)]
+\item Show that $E_1=(Q_0/\alpha,0,0)$ is an equilibrium, and interpret
+it.
+\item Compute the $3\times 3$ Jacobian matrix at a general point.
+\item Evaluate the Jacobian at $E_1$, find its eigenvalues, and show
+that $E_1$ is always unstable.
+\item Verify that $E_3=(X_3,N_3,0)$, where
+\[
+X_3=\frac{s(Q_0+\lambda L)}{s\alpha+\theta\lambda L},
+\qquad
+N_3=\frac{L(s\alpha-\theta Q_0)}{s\alpha+\theta\lambda L},
+\]
+is an equilibrium, and find when $N_3>0$ is satisfied.
+
+\item {[The answer is long, and in that sense this subquestion is obviously too long for an exam.]} Show that $E_3$ is asymptotically stable if and only if
+\[
+\phi N_3>u+\pi_1\lambda_1X_3.
+\]
+\end{enumerate}
+
+\subsection*{Problem 5. Why does a longer negative feedback loop oscillate more easily?}
+
+Assume $k>0$ throughout this Problem. 
+
+\begin{enumerate}[label=(\alph*)]
+\item Consider
+\[
+x'=-x-ky,\qquad y'=x-y.
+\]
+Find the eigenvalues and determine the stability of $(0,0)$.
+\item Consider
+\[
+x'=-x-kz,\qquad y'=x-y,\qquad z'=y-z.
+\]
+Show that
+\[
+(\lambda+1)^3=-k.
+\]
+\item Solve this equation.
+\item Determine stability as a function of $k$. Describe what happens
+to the eigenvalues at and above the critical value of $k$.
+\item Interpret the result in terms of negative-feedback loops.
+\end{enumerate}
+
+\subsection*{Problem 6. A chemical oscillator: the Brusselator}
+
+\[
+x'=1-(b+1)x+ax^2y,\qquad y'=bx-ax^2y,
+\]
+where $a,b>0$.
+\begin{enumerate}[label=(\alph*)]
+\item Show that the system has exactly one equilibrium $(x^*,y^*)$,
+and find it.\\
+(Hint: Add the two differential equations first.
+At an equilibrium, both $x'$ and $y'$ are zero, so their sum is also
+zero.)
+\item Compute the Jacobian, trace, and determinant there.
+\item Determine its stability and identify the Hopf bifurcation.
+\end{enumerate}
+
+\subsection*{Problem 7. Euler's method: a pitfall}
+
+\begin{enumerate}[label=(\alph*)]
+\item For $x'=-x$, $x(0)=1$, find $x(1)$.
+\item Show that Euler's method gives
+$x_n=(1-\Delta t)^n$.
+\item
+Show that $x^2+y^2$ 
+is a conserved quantity. Note that this is a special case of Lotka-Volterra model (by allowing two parameter values to be equal to $0$).
+\item For $x'=y$, $y'=-x$, show that one Euler step multiplies
+$x^2+y^2$ by $1+(\Delta t)^2$.
+\item Explain the implication for Lotka--Volterra simulations.
+\end{enumerate}
+
+\subsection*{Problem 8. An epidemic in the phase plane}
+
+Consider
+\[
+x'=-\beta xy,\qquad y'= \beta xy-\mu y.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item Interpret the terms.
+\item Find all equilibria.
+\item Determine their linear stability and discuss the epidemic
+threshold.
+\item Show that
+\[
+Q(x,y)=x+y-\frac{\mu}{\beta}\ln x
+\]
+is conserved for $x>0$.
+\end{enumerate}
+
+\newpage
+
+\section*{Solutions}
+
+\subsection*{Solution to Problem 1}
+
+\begin{enumerate}[label=(\alph*)]
+\item
+\begin{itemize}
+\item $aR$: rabbit reproduction.
+\item $-bRF$: predation on rabbits.
+\item $-cF$: fox deaths.
+\item $dRF$: fox reproduction supported by predation.
+\end{itemize}
+The parameters are positive because the signs indicating gains and
+losses are already written explicitly in the equations.
+
+\item
+\[
+\frac{dV}{dt}
+=\left(d-\frac{c}{R}\right)R'
+ +\left(b-\frac{a}{F}\right)F'.
+\]
+Substitution gives
+\[
+\begin{aligned}
+\frac{dV}{dt}
+&=(dR-c)(a-bF)+(bF-a)(dR-c)=0.
+\end{aligned}
+\]
+Therefore $V$ is conserved.
+
+Because $V$ is conserved, a trajectory starting on such a ``level set''
+remains on it. Therefore,
+the trajectory traverses the curve (in fact in finite time) and returns to its
+initial point. Thus every nonconstant positive solution is periodic.
+\end{enumerate}
+
+\subsection*{Solution to Problem 2}
+
+\begin{enumerate}[label=(\alph*)]
+
+\item Factor the right-hand sides:
+\[
+R'=R\left[a\left(1-\frac{R}{K}\right)-bF\right],
+\qquad
+F'=F(dR-c).
+\]
+At an equilibrium, both $R'$ and $F'$ must vanish. Thus
+\[
+R=0
+\quad\text{or}\quad
+a\left(1-\frac{R}{K}\right)-bF=0,
+\]
+and
+\[
+F=0
+\quad\text{or}\quad
+dR-c=0.
+\]
+
+We now consider the possible cases.
+
+\begin{itemize}[leftmargin=1.5em]
+\item If $F=0$, then
+\[
+R'=aR\left(1-\frac{R}{K}\right)=0,
+\]
+so either $R=0$ or $R=K$. This gives the equilibria
+\[
+(0,0)
+\qquad\text{and}\qquad
+(K,0).
+\]
+
+\item If $F>0$, then $F'=0$ requires
+\[
+dR-c=0,
+\]
+and hence
+\[
+R^*=\frac{c}{d}.
+\]
+Because $R^*>0$, the condition $R'=0$ then requires
+\[
+a\left(1-\frac{R^*}{K}\right)-bF^*=0.
+\]
+Therefore,
+\[
+F^*
+=\frac{a}{b}\left(1-\frac{R^*}{K}\right)
+=\frac{a}{b}\left(1-\frac{c}{dK}\right).
+\]
+This gives the coexistence equilibrium
+\[
+(R^*,F^*)
+=
+\left(
+\frac{c}{d},
+\frac{a}{b}\left(1-\frac{c}{dK}\right)
+\right).
+\]
+\end{itemize}
+
+Thus the equilibria are
+\[
+\boxed{
+(0,0),\qquad
+(K,0),\qquad
+\left(
+\frac{c}{d},
+\frac{a}{b}\left(1-\frac{c}{dK}\right)
+\right).
+}
+\]
+The coexistence equilibrium has both components strictly positive
+precisely when
+\[
+F^*>0
+\iff
+1-\frac{c}{dK}>0
+\iff
+dK>c.
+\]
+Hence
+\[
+\boxed{\text{A strictly positive coexistence equilibrium exists if and only if }dK>c.}
+\]
+At the threshold $dK=c$, the coexistence equilibrium coincides with
+the boundary equilibrium $(K,0)$.
+
+
+
+
+
+\item
+\[
+J(R,F)=
+\begin{pmatrix}
+a-\frac{2aR}{K}-bF&-bR\\
+dF&dR-c
+\end{pmatrix}.
+\]
+At $(0,0)$ the eigenvalues are $a$ and $-c$, so it is a saddle. At
+$(K,0)$ they are $-a$ and $dK-c$. Thus $(K,0)$ is asymptotically
+stable for $dK<c$ and a saddle for $dK>c$.
+
+\item At coexistence,
+\[
+J^*=
+\begin{pmatrix}
+-\frac{aR^*}{K}&-bR^*\\
+dF^*&0
+\end{pmatrix}.
+\]
+Therefore
+\[
+\tau=-\frac{aR^*}{K}<0,\qquad
+\Delta=bdR^*F^*>0.
+\]
+Hence both eigenvalues have negative real parts.
+
+\item If $a=b=c=d=1$ and $K=5$, then
+\[
+(R^*,F^*)=(1,0.8),
+\]
+and
+\[
+J^*=\begin{pmatrix}-0.2&-1\\0.8&0\end{pmatrix}.
+\]
+Thus
+\[
+\lambda=-0.1\pm i\sqrt{0.79}
+\approx -0.1\pm0.889i.
+\]
+It is a stable spiral. Nearby populations exhibit damped oscillations
+toward $(1,0.8)$, with linearized period approximately
+$2\pi/0.889\approx 7.1$.
+
+\item At $K=c/d$, the boundary and coexistence equilibria exchange
+stability in a transcritical bifurcation.
+
+\end{enumerate}
+
+\subsection*{Solution to Problem 3}
+
+\begin{enumerate}[label=(\alph*)]
+\item Expanding,
+\[
+x'=3x-2x^2-xy,\qquad y'=2y-xy-y^2.
+\]
+The square terms represent within-species competition, and the $xy$
+terms represent between-species competition.
+
+\item Equilibria satisfy
+\[
+x(3-2x-y)=0,
+\qquad
+y(2-x-y)=0.
+\]
+Therefore,
+\[
+x=0
+\quad\text{or}\quad
+3-2x-y=0,
+\]
+and
+\[
+y=0
+\quad\text{or}\quad
+2-x-y=0.
+\]
+
+We consider the possible cases.
+
+\begin{itemize}[leftmargin=1.5em]
+\item If $x=0$, then the second equilibrium equation becomes
+\[
+y(2-y)=0.
+\]
+Thus $y=0$ or $y=2$, giving
+\[
+(0,0)
+\qquad\text{and}\qquad
+(0,2).
+\]
+
+\item If $y=0$, then the first equilibrium equation becomes
+\[
+x(3-2x)=0.
+\]
+Thus $x=0$ or $x=3/2$, giving
+\[
+(0,0)
+\qquad\text{and}\qquad
+\left(\frac{3}{2},0\right).
+\]
+
+\item If $x>0$ and $y>0$, then the factors in parentheses must both
+vanish:
+\[
+2x+y=3,
+\qquad
+x+y=2.
+\]
+Subtracting the second equation from the first gives
+\[
+x=1.
+\]
+Substituting into $x+y=2$ gives
+\[
+y=1.
+\]
+Thus the positive coexistence equilibrium is
+\[
+(1,1).
+\]
+\end{itemize}
+
+Therefore, all equilibria in the nonnegative quadrant are
+\[
+\boxed{
+(0,0),\qquad
+\left(\frac{3}{2},0\right),\qquad
+(0,2),\qquad
+(1,1).
+}
+\]
+
+\item
+\[
+J(x,y)=
+\begin{pmatrix}
+3-4x-y&-x\\
+-y&2-x-2y
+\end{pmatrix}.
+\]
+The classifications are:
+\[
+\begin{array}{c|c|c}
+\text{equilibrium}&\text{eigenvalues}&\text{type}\\ \hline
+(0,0)&3,2&\text{unstable node}\\
+(3/2,0)&-3,1/2&\text{saddle}\\
+(0,2)&1,-2&\text{saddle}\\
+(1,1)&(-3\pm\sqrt5)/2&\text{stable node}.
+\end{array}
+\]
+
+Note: I did not particularly explain the saddle. It is an unstable equilibrium at which there are at least one positive-real-part eigenvalues and at least one negative-real-part eigenvalues.
+
+\item Every trajectory with $x(0),y(0)>0$ converges to $(1,1)$. Thus
+the species coexist. 
+
+Note: To make this rigorous needs more work (see e.g. Strogatz's book). However, given the limited things I taught in class, this is enough. $(1, 1)$ is the only stable equilibrium.
+
+\item For Strogatz's textbook model,
+\[
+x'=x(3-x-2y),\qquad y'=y(2-x-y),
+\]
+the equilibrium conditions are
+\[
+x(3-x-2y)=0,
+\qquad
+y(2-x-y)=0.
+\]
+Therefore,
+\[
+x=0
+\quad\text{or}\quad
+x+2y=3,
+\]
+and
+\[
+y=0
+\quad\text{or}\quad
+x+y=2.
+\]
+
+We first find all equilibria.
+
+\begin{itemize}[leftmargin=1.5em]
+\item If $x=0$, then
+\[
+y(2-y)=0,
+\]
+so $y=0$ or $y=2$. This gives
+\[
+(0,0)
+\qquad\text{and}\qquad
+(0,2).
+\]
+
+\item If $y=0$, then
+\[
+x(3-x)=0,
+\]
+so $x=0$ or $x=3$. This gives
+\[
+(0,0)
+\qquad\text{and}\qquad
+(3,0).
+\]
+
+\item If $x>0$ and $y>0$, then
+\[
+x+2y=3,
+\qquad
+x+y=2.
+\]
+Subtracting the second equation from the first gives
+\[
+y=1.
+\]
+Substituting into $x+y=2$ then gives
+\[
+x=1.
+\]
+Thus the coexistence equilibrium is
+\[
+(1,1).
+\]
+\end{itemize}
+
+Hence all equilibria in the nonnegative quadrant are
+\[
+\boxed{
+(0,0),\qquad
+(3,0),\qquad
+(0,2),\qquad
+(1,1).
+}
+\]
+
+The Jacobian matrix is
+\[
+J(x,y)
+=
+\begin{pmatrix}
+\displaystyle \frac{\partial}{\partial x}
+\bigl[x(3-x-2y)\bigr]
+&
+\displaystyle \frac{\partial}{\partial y}
+\bigl[x(3-x-2y)\bigr]
+\\[0.8em]
+\displaystyle \frac{\partial}{\partial x}
+\bigl[y(2-x-y)\bigr]
+&
+\displaystyle \frac{\partial}{\partial y}
+\bigl[y(2-x-y)\bigr]
+\end{pmatrix}
+=
+\begin{pmatrix}
+3-2x-2y & -2x\\
+-y & 2-x-2y
+\end{pmatrix}.
+\]
+
+We evaluate it at each equilibrium.
+
+\begin{itemize}[leftmargin=1.5em]
+\item At $(0,0)$,
+\[
+J(0,0)
+=
+\begin{pmatrix}
+3&0\\
+0&2
+\end{pmatrix}.
+\]
+The eigenvalues are
+\[
+\lambda_1=3,\qquad \lambda_2=2.
+\]
+Both are positive, so $(0,0)$ is an unstable node.
+
+\item At $(3,0)$,
+\[
+J(3,0)
+=
+\begin{pmatrix}
+-3&-6\\
+0&-1
+\end{pmatrix}.
+\]
+Because this matrix is upper triangular, its eigenvalues are its
+diagonal entries:
+\[
+\lambda_1=-3,\qquad \lambda_2=-1.
+\]
+Both are negative, so $(3,0)$ is an asymptotically stable node.
+
+\item At $(0,2)$,
+\[
+J(0,2)
+=
+\begin{pmatrix}
+-1&0\\
+-2&-2
+\end{pmatrix}.
+\]
+Because this matrix is lower triangular, its eigenvalues are
+\[
+\lambda_1=-1,\qquad \lambda_2=-2.
+\]
+Both are negative, so $(0,2)$ is an asymptotically stable node.
+
+\item At $(1,1)$,
+\[
+J(1,1)
+=
+\begin{pmatrix}
+-1&-2\\
+-1&-1
+\end{pmatrix}.
+\]
+Its trace and determinant are
+\[
+\tau=-2,
+\qquad
+\Delta=(-1)(-1)-(-2)(-1)=-1.
+\]
+Since $\Delta<0$, the eigenvalues have opposite signs. More explicitly,
+\[
+\det(J-\lambda I)
+=
+\begin{vmatrix}
+-1-\lambda&-2\\
+-1&-1-\lambda
+\end{vmatrix}
+=
+(-1-\lambda)^2-2
+=0,
+\]
+so
+\[
+\lambda=-1\pm\sqrt{2}.
+\]
+One eigenvalue is positive and the other is negative, so $(1,1)$ is a
+saddle.
+\end{itemize}
+
+Therefore,
+\[
+\boxed{
+\begin{aligned}
+&(0,0) &&\text{is an unstable node},\\
+&(3,0) &&\text{is an asymptotically stable node},\\
+&(0,2) &&\text{is an asymptotically stable node},\\
+&(1,1) &&\text{is a saddle}.
+\end{aligned}
+}
+\]
+
+Thus, the textbook model is bistable. For initial conditions in the
+interior of the nonnegative quadrant, the long-term outcome depends on
+which side of the saddle's stable manifold the initial condition lies:
+\[
+(x(t),y(t))\longrightarrow(3,0)
+\]
+for initial conditions in one basin of attraction, while
+\[
+(x(t),y(t))\longrightarrow(0,2)
+\]
+for initial conditions in the other. Initial conditions exactly on
+the stable manifold of the saddle approach $(1,1)$ (But I skipped teaching nullclines, I do not expect you understand or derive this case.). Therefore, unlike
+the original model in this problem, the textbook model does not
+generically lead to stable coexistence; one species eventually
+excludes the other.
+
+\item For
+\[
+x'=x(r_1-a_{11}x-a_{12}y),\qquad
+y'=y(r_2-a_{21}x-a_{22}y),
+\]
+the Jacobian at a positive equilibrium has
+\[
+\Delta=x^*y^*
+(a_{11}a_{22}-a_{12}a_{21}).
+\]
+Provided a positive coexistence equilibrium exists, it is locally
+asymptotically stable when
+\[
+a_{11}a_{22}>a_{12}a_{21}.
+\]
+In the first model,
+\[
+2\cdot1>1\cdot1,
+\]
+whereas in the textbook model,
+\[
+1\cdot1<2\cdot1.
+\]
+Thus the first model supports stable coexistence, while the second
+produces bistability and competitive exclusion.
+
+Note: This is a very strong answer, but I do not expect everybody can derive this (at least the question does not say how much you should do). Nonetheless, you should be able to read this to understand (otherwise, review), and it would be good if you can say yourself something related/close to this.
+
+\end{enumerate}
+
+\subsection*{Solution to Problem 4}
+
+\begin{enumerate}[label=(\alph*)]
+\item Substitution shows that
+\[
+E_1=(Q_0/\alpha,0,0)
+\]
+is an equilibrium.
+
+\item
+\[
+J=
+\begin{pmatrix}
+-\alpha-\lambda_1F&\lambda&-\lambda_1X\\
+-\theta N&s(1-2N/L)-\theta X+\pi\phi F&\pi\phi N\\
+\pi_1\lambda_1F&-\phi F&
+u(1-2F/M)-\phi N+\pi_1\lambda_1X
+\end{pmatrix}.
+\]
+
+\item At $E_1=(Q_0/\alpha,0,0)$, the Jacobian becomes
+\[
+J(E_1)=
+\begin{pmatrix}
+-\alpha & \lambda & -\lambda_1Q_0/\alpha\\[0.3em]
+0 & s-\theta Q_0/\alpha & 0\\[0.3em]
+0 & 0 & u+\pi_1\lambda_1Q_0/\alpha
+\end{pmatrix}.
+\]
+This matrix is upper triangular. Therefore, its eigenvalues are its
+diagonal entries:
+\[
+\boxed{
+\mu_1=-\alpha,\qquad
+\mu_2=s-\frac{\theta Q_0}{\alpha},\qquad
+\mu_3=u+\frac{\pi_1\lambda_1Q_0}{\alpha}.
+}
+\]
+Equivalently, this follows by factoring the characteristic polynomial:
+\[
+\begin{aligned}
+\det\bigl(J(E_1)-\mu I\bigr)
+&=
+\begin{vmatrix}
+-\alpha-\mu & \lambda & -\lambda_1Q_0/\alpha\\
+0 & s-\theta Q_0/\alpha-\mu & 0\\
+0 & 0 & u+\pi_1\lambda_1Q_0/\alpha-\mu
+\end{vmatrix}\\
+&=
+(-\alpha-\mu)
+\left(s-\frac{\theta Q_0}{\alpha}-\mu\right)
+\left(u+\frac{\pi_1\lambda_1Q_0}{\alpha}-\mu\right).
+\end{aligned}
+\]
+We
+use the symbol $\mu$ for an eigenvalue here to avoid confusion with
+the model parameters $\lambda$ and $\lambda_1$.
+
+Because all parameters are positive,
+\[
+\mu_3=u+\frac{\pi_1\lambda_1Q_0}{\alpha}>0.
+\]
+An equilibrium is unstable whenever at least one eigenvalue has
+positive real part. Hence
+\[
+\boxed{E_1\text{ is always unstable}.}
+\]
+
+\item Let $D=s\alpha+\theta\lambda L$. Direct substitution verifies
+the equilibrium. Since $D>0$,
+\[
+N_3>0\iff s\alpha>\theta Q_0.
+\]
+
+
+\item At $E_3=(X_3,N_3,0)$, substitute $X=X_3$, $N=N_3$, and
+$F=0$ into the general Jacobian:
+\[
+J(E_3)=
+\begin{pmatrix}
+-\alpha & \lambda & -\lambda_1X_3\\[0.3em]
+-\theta N_3 &
+s\left(1-\frac{2N_3}{L}\right)-\theta X_3 &
+\pi\phi N_3\\[0.3em]
+0&0&u-\phi N_3+\pi_1\lambda_1X_3
+\end{pmatrix}.
+\]
+The $(2,2)$ entry of $J(E_3)$ is
+\[
+s\left(1-\frac{2N_3}{L}\right)-\theta X_3.
+\]
+Using
+\[
+X_3=\frac{s(Q_0+\lambda L)}
+{s\alpha+\theta\lambda L},
+\qquad
+N_3=\frac{L(s\alpha-\theta Q_0)}
+{s\alpha+\theta\lambda L},
+\]
+we obtain
+\[
+\begin{aligned}
+&s\left(1-\frac{2N_3}{L}\right)-\theta X_3\\
+&=
+s\left[
+1-
+\frac{2(s\alpha-\theta Q_0)}
+{s\alpha+\theta\lambda L}
+\right]
+-
+\frac{\theta s(Q_0+\lambda L)}
+{s\alpha+\theta\lambda L}\\
+&=
+\frac{
+s(s\alpha+\theta\lambda L)
+-2s(s\alpha-\theta Q_0)
+-\theta s(Q_0+\lambda L)
+}
+{s\alpha+\theta\lambda L}\\
+&=
+\frac{
+s^2\alpha+s\theta\lambda L
+-2s^2\alpha+2s\theta Q_0
+-s\theta Q_0-s\theta\lambda L
+}
+{s\alpha+\theta\lambda L}\\
+&=
+\frac{-s^2\alpha+s\theta Q_0}
+{s\alpha+\theta\lambda L}\\
+&=
+-\frac{s(s\alpha-\theta Q_0)}
+{s\alpha+\theta\lambda L}.
+\end{aligned}
+\]
+Since
+\[
+\frac{N_3}{L}
+=
+\frac{s\alpha-\theta Q_0}
+{s\alpha+\theta\lambda L},
+\]
+this simplifies to
+\[
+\boxed{
+s\left(1-\frac{2N_3}{L}\right)-\theta X_3
+=
+-\frac{sN_3}{L}.
+}
+\]
+Hence
+\[
+J(E_3)=
+\begin{pmatrix}
+-\alpha & \lambda & -\lambda_1X_3\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L} & \pi\phi N_3\\[0.5em]
+0&0&u-\phi N_3+\pi_1\lambda_1X_3
+\end{pmatrix}.
+\]
+Hence
+\[
+J(E_3)=
+\begin{pmatrix}
+-\alpha & \lambda & -\lambda_1X_3\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L} & \pi\phi N_3\\[0.5em]
+0&0&u-\phi N_3+\pi_1\lambda_1X_3
+\end{pmatrix}.
+\]
+
+To find the eigenvalues, write
+\[
+J(E_3)-\mu I=
+\begin{pmatrix}
+-\alpha-\mu & \lambda & -\lambda_1X_3\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L}-\mu & \pi\phi N_3\\[0.5em]
+0&0&u-\phi N_3+\pi_1\lambda_1X_3-\mu
+\end{pmatrix}.
+\]
+Expanding the determinant along the third row gives
+\[
+\begin{aligned}
+\det\bigl(J(E_3)-\mu I\bigr)
+&=
+\left(
+u-\phi N_3+\pi_1\lambda_1X_3-\mu
+\right)\\
+&\qquad\times
+\det
+\begin{pmatrix}
+-\alpha-\mu & \lambda\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L}-\mu
+\end{pmatrix}.
+\end{aligned}
+\]
+Thus one eigenvalue is
+\[
+\boxed{\mu_3=u-\phi N_3+\pi_1\lambda_1X_3.}
+\]
+
+The other two eigenvalues are the eigenvalues of
+\[
+B=
+\begin{pmatrix}
+-\alpha & \lambda\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L}
+\end{pmatrix}.
+\]
+Its characteristic equation is
+\[
+\det(B-\mu I)=0,
+\]
+that is,
+\[
+\begin{vmatrix}
+-\alpha-\mu & \lambda\\[0.3em]
+-\theta N_3 & -\dfrac{sN_3}{L}-\mu
+\end{vmatrix}=0.
+\]
+Expanding,
+\[
+(-\alpha-\mu)
+\left(-\frac{sN_3}{L}-\mu\right)
++\lambda\theta N_3=0,
+\]
+or
+\[
+\mu^2+
+\left(\alpha+\frac{sN_3}{L}\right)\mu
++
+\left(
+\frac{\alpha sN_3}{L}+\lambda\theta N_3
+\right)=0.
+\]
+Therefore,
+\[
+\boxed{
+\mu_{1,2}
+=
+-\frac{1}{2}
+\left(\alpha+\frac{sN_3}{L}\right)
+\pm
+\frac{1}{2}
+\sqrt{
+\left(\alpha+\frac{sN_3}{L}\right)^2
+-
+4\left(
+\frac{\alpha sN_3}{L}
++\lambda\theta N_3
+\right)
+}.
+}
+\]
+
+Because $N_3>0$ and all parameters are positive, the trace and
+determinant of $B$ satisfy
+\[
+\operatorname{tr}(B)
+=
+-\alpha-\frac{sN_3}{L}<0
+\]
+and
+\[
+\det(B)
+=
+\frac{\alpha sN_3}{L}+\lambda\theta N_3>0.
+\]
+If $\mu_1$ and $\mu_2$ are real, their product is positive and their
+sum is negative, so both are negative. If they are complex, they are
+a conjugate pair with common real part
+\[
+\frac{\operatorname{tr}(B)}{2}
+=
+-\frac{1}{2}
+\left(\alpha+\frac{sN_3}{L}\right)<0.
+\]
+Thus $\mu_1$ and $\mu_2$ always have negative real parts.
+
+Consequently, $E_3$ is asymptotically stable if and only if the
+remaining eigenvalue is negative:
+\[
+u-\phi N_3+\pi_1\lambda_1X_3<0.
+\]
+Rearranging gives
+\[
+\boxed{
+E_3\text{ is asymptotically stable}
+\iff
+\phi N_3>u+\pi_1\lambda_1X_3.
+}
+\]
+
+The quantity
+\[
+u-\phi N_3+\pi_1\lambda_1X_3
+\]
+is the per capita growth rate of a small amount of forest introduced
+near $E_3$. The forest grows naturally at rate $u$, receives the
+positive CO$_2$ contribution $\pi_1\lambda_1X_3$, and is removed by
+deforestation at rate $\phi N_3$. Therefore, the forest-free
+equilibrium is stable exactly when deforestation exceeds the combined
+natural and CO$_2$-enhanced forest growth:
+\[
+\phi N_3>u+\pi_1\lambda_1X_3.
+\]
+Equivalently, since $N_3>0$, the critical value of the deforestation
+parameter is
+\[
+\phi_c=\frac{u+\pi_1\lambda_1X_3}{N_3},
+\]
+and $E_3$ is asymptotically stable when $\phi>\phi_c$.
+\end{enumerate}
+
+\subsection*{Solution to Problem 5}
+
+\begin{enumerate}[label=(\alph*)]
+\item
+\[
+A=\begin{pmatrix}-1&-k\\1&-1\end{pmatrix},
+\qquad
+\lambda=-1\pm i\sqrt{k}.
+\]
+Thus the equilibrium is asymptotically stable for every $k>0$, and
+all oscillations are damped.
+
+\item The Jacobian is
+\[
+J=\begin{pmatrix}
+-1&0&-k\\
+1&-1&0\\
+0&1&-1
+\end{pmatrix}.
+\]
+Computing the determinant gives
+\[
+(\lambda+1)^3=-k.
+\]
+
+\item 
+The three cube roots of $-1$ are
+\[
+-1,\qquad
+e^{i\pi/3}=\frac12+\frac{\sqrt3}{2}i,\qquad
+e^{-i\pi/3}=\frac12-\frac{\sqrt3}{2}i.
+\]
+Therefore, the three cube roots of $-k$ are
+\[
+-k^{1/3},\qquad
+k^{1/3}\left(\frac12+\frac{\sqrt3}{2}i\right),\qquad
+k^{1/3}\left(\frac12-\frac{\sqrt3}{2}i\right).
+\]
+Thus
+\[
+\lambda+1=-k^{1/3}
+\]
+or
+\[
+\lambda+1
+=
+k^{1/3}\left(\frac12\pm\frac{\sqrt3}{2}i\right).
+\]
+Subtracting $1$ gives
+\[
+\boxed{
+\lambda_1=-1-k^{1/3},
+\qquad
+\lambda_{2,3}
+=-1+\frac{k^{1/3}}{2}
+\pm i\frac{\sqrt3\,k^{1/3}}{2}.
+}
+\]
+
+\item $\lambda_1$ is always negative. The real part of the complex pair is
+\[
+-1+\frac{k^{1/3}}2.
+\]
+Thus the origin is asymptotically stable for $k<8$ and unstable for
+$k>8$. At $k=8$,
+\[
+\lambda_1=-3,\qquad \lambda_{2,3}=\pm i\sqrt3.
+\]
+At $k=8$, solutions in the center subspace are periodic;
+for $k>8$, generic solutions contain exponentially growing
+oscillations.
+
+\item With two steps, feedback produces only damped oscillations. With
+three steps, sufficiently strong feedback causes oscillatory
+instability. 
+
+For those interested in advanced things, for an $n$-step loop,
+\[
+(\lambda+1)^n=-k,
+\]
+and the first stability threshold is
+\[
+k=\sec^n\left(\frac{\pi}{n}\right).
+\]
+The critical value (the first $k$ value that makes the real part of the eigenvalue $0$, denoted by $k_{\rm c}$) is $k_{\rm c}=8$ for $n=3$. It is $k_{\rm c}=4$ for $n=4$ and approaches $k_{\rm c}\to 1$ as
+$n\to\infty$. Longer chains therefore require weaker feedback to
+become oscillatory and unstable.
+\end{enumerate}
+
+\subsection*{Solution to Problem 6}
+
+\begin{enumerate}[label=(\alph*)]
+\item Adding the equations gives
+\[
+x'+y'=1-x.
+\]
+At equilibrium, $x=1$, and then $y=b/a$. Thus
+\[
+(x^*,y^*)=(1,b/a).
+\]
+
+\item
+\[
+J(x,y)=
+\begin{pmatrix}
+-(b+1)+2axy&ax^2\\
+b-2axy&-ax^2
+\end{pmatrix},
+\]
+so at equilibrium,
+\[
+J^*=
+\begin{pmatrix}
+b-1&a\\
+-b&-a
+\end{pmatrix},
+\qquad \text{ trace } 
+\tau=b-1-a,\qquad
+\text{ determinant } \Delta=a.
+\]
+
+\item From linear algebra, recall $\lambda_1 + \lambda_2 = \tau$ and $\lambda_1 \lambda_2 = \Delta$, where $\lambda_1$ and $\lambda_2$ are the two eigenvalues of the Jacobian.
+
+Since $\Delta=a>0$, the equilibrium is asymptotically stable for
+$b<1+a$ and unstable for $b>1+a$.
+
+At $b_c=1+a$,
+\[
+\lambda^2+a=0,
+\qquad
+\lambda=\pm i\sqrt a.
+\]
+Furthermore,
+\[
+\frac{d}{db}\operatorname{Re}\lambda
+=\frac12\neq0,
+\]
+so the eigenvalues cross the imaginary axis transversely. (Because I did not explain the second transversality condition in class, do not worry about it too much.) Purely
+imaginary eigenvalues and transverse crossing are not by themselves
+enough to prove a Hopf bifurcation; a nonlinear nondegeneracy
+condition is also required; For the Brusselator, that condition holds. (Again, I did not explain this in class, so don't worry. This omission is intentional. I cannot make this course a nonlinear dynamics course.)
+So, the system undergoes a Hopf bifurcation (precisely speaking, supercritical Hopf bifurcation, but again, I intentionally omitted explaining supercritical and subcritical Hopf bifurcations in class.) at
+\[
+b_c=1+a.
+\]
+A stable limit cycle exists for $b>1+a$ sufficiently close to the
+threshold.
+\end{enumerate}
+
+\subsection*{Solution to Problem 7}
+
+\begin{enumerate}[label=(\alph*)]
+\item
+Because the general solution is $x(t) = e^{-t}x(0)$ (see the beginning of section 2 of the lecture notes),
+\[
+x(1)=e^{-1}.
+\]
+
+\item Euler's method gives
+\[
+x_{n+1}=(1-\Delta t)x_n,
+\]
+and hence
+\[
+x_n=(1-\Delta t)^n.
+\]
+
+\item Let
+\[
+H(x,y)=x^2+y^2.
+\]
+Along a solution of
+\[
+x'=y,\qquad y'=-x,
+\]
+the chain rule gives
+\[
+\frac{dH}{dt}
+=
+\frac{\partial H}{\partial x}x'
++
+\frac{\partial H}{\partial y}y'
+=
+2x x'+2y y'.
+\]
+Substituting $x'=y$ and $y'=-x$, we obtain
+\[
+\frac{dH}{dt}
+=
+2xy+2y(-x)
+=
+0.
+\]
+Therefore,
+\[
+\boxed{x^2(t)+y^2(t)=x^2(0)+y^2(0)}
+\]
+for every $t$, so $x^2+y^2$ is a conserved quantity.
+
+\item
+\[
+x_{n+1}=x_n+\Delta t\,y_n,
+\qquad
+y_{n+1}=y_n-\Delta t\,x_n.
+\]
+Therefore,
+\[
+x_{n+1}^2+y_{n+1}^2
+=\left(1+(\Delta t)^2\right)(x_n^2+y_n^2).
+\]
+Euler's method turns the exact circles into outward spirals.
+
+\item Euler's method similarly produces spurious outward drift in the
+Lotka--Volterra model. 
+\end{enumerate}
+
+\subsection*{Solution to Problem 8}
+
+\begin{enumerate}[label=(\alph*)]
+\item $\beta xy$ is the incidence of new infections, and $\mu y$ is the
+rate at which infected individuals recover or die.
+
+\item Equilibria satisfy
+\[
+x'=-\beta xy=0,
+\qquad
+y'=\beta xy-\mu y=y(\beta x-\mu)=0.
+\]
+Because $\beta>0$, the first equation implies
+\[
+xy=0,
+\]
+so either
+\[
+x=0
+\qquad\text{or}\qquad
+y=0.
+\]
+
+We consider these two cases.
+
+\begin{itemize}[leftmargin=1.5em]
+\item If $y=0$, then
+\[
+x'=-\beta x\cdot 0=0
+\]
+and
+\[
+y'=0(\beta x-\mu)=0
+\]
+for every $x\geq 0$. Therefore, every point
+\[
+(x^*,0),\qquad x^*\geq 0,
+\]
+is an equilibrium.
+
+\item If $x=0$, then the second equilibrium equation becomes
+\[
+y'=-\mu y=0.
+\]
+Because $\mu>0$, this implies
+\[
+y=0.
+\]
+Thus this case gives only $(0,0)$, which is already included in the
+family $(x^*,0)$.
+\end{itemize}
+
+Therefore, the complete set of equilibria in the nonnegative quadrant
+is
+\[
+\boxed{\{(x^*,0):x^*\geq 0\}.}
+\]
+That is, the entire nonnegative $x$-axis consists of equilibria.
+Biologically, if there are no infected individuals, no new infections
+occur, so any number of susceptible individuals remains unchanged.
+
+```latex
+\item Let
+\[
+f(x,y)=-\beta xy,
+\qquad
+g(x,y)=\beta xy-\mu y.
+\]
+The Jacobian matrix is
+\[
+J(x,y)
+=
+\begin{pmatrix}
+\dfrac{\partial f}{\partial x} &
+\dfrac{\partial f}{\partial y}\\[0.8em]
+\dfrac{\partial g}{\partial x} &
+\dfrac{\partial g}{\partial y}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\beta y & -\beta x\\
+\beta y & \beta x-\mu
+\end{pmatrix}.
+\]
+At an equilibrium $(x^*,0)$, this becomes
+\[
+J(x^*,0)
+=
+\begin{pmatrix}
+0 & -\beta x^*\\
+0 & \beta x^*-\mu
+\end{pmatrix}.
+\]
+Because this matrix is upper triangular, its eigenvalues are its
+diagonal entries:
+\[
+\boxed{\lambda_1=0,\qquad \lambda_2=\beta x^*-\mu.}
+\]
+
+The zero eigenvalue arises because there is an entire line of
+equilibria: moving along the $x$-axis takes the system to another
+equilibrium.
+
+If
+\[
+x^*>\frac{\mu}{\beta},
+\]
+then $\lambda_2>0$, so $(x^*,0)$ is unstable. A small infected
+population initially grows, and an epidemic can begin.
+
+If
+\[
+x^*<\frac{\mu}{\beta},
+\]
+then $\lambda_2<0$. Because the other eigenvalue is zero, the usual
+linearization criterion does not imply asymptotic stability. However,
+when $x<\mu/\beta$ and $y>0$,
+\[
+y'=y(\beta x-\mu)<0.
+\]
+Moreover,
+\[
+x'=-\beta xy\leq 0,
+\]
+so $x$ cannot increase above the threshold. Thus the infected
+population decreases and the solution approaches some equilibrium on
+the $x$-axis.
+
+At the threshold
+\[
+x^*=\frac{\mu}{\beta},
+\]
+both eigenvalues are zero, so linear stability analysis is
+inconclusive. If $y(0)>0$, then
+\[
+x'(0)=-\beta x(0)y(0)<0.
+\]
+Therefore, $x(t)$ immediately decreases below $\mu/\beta$, after
+which
+\[
+y'=y(\beta x-\mu)<0.
+\]
+Thus an epidemic does not grow at the equality case.
+
+Consequently, a small infected population can start an epidemic
+precisely when
+\[
+\boxed{x^*>\frac{\mu}{\beta}.}
+\]
+
+(This is long for an exam question, but it is still a nice exercise.)
+
+\item Define
+\[
+Q(x,y)=x+y-\frac{\mu}{\beta}\ln x,
+\qquad x>0.
+\]
+By the chain rule,
+\[
+\frac{dQ}{dt}
+=
+\frac{\partial Q}{\partial x}x'
++
+\frac{\partial Q}{\partial y}y'.
+\]
+Since
+\[
+\frac{\partial Q}{\partial x}
+=
+1-\frac{\mu}{\beta x},
+\qquad
+\frac{\partial Q}{\partial y}=1,
+\]
+we obtain
+\[
+\frac{dQ}{dt}
+=
+\left(1-\frac{\mu}{\beta x}\right)x'+y'.
+\]
+Substituting
+\[
+x'=-\beta xy,
+\qquad
+y'=\beta xy-\mu y,
+\]
+gives
+\[
+\begin{aligned}
+\frac{dQ}{dt}
+&=
+\left(1-\frac{\mu}{\beta x}\right)(-\beta xy)
++\beta xy-\mu y\\
+&=
+-\beta xy+\mu y+\beta xy-\mu y\\
+&=0.
+\end{aligned}
+\]
+Therefore,
+\[
+\boxed{
+Q(x,y)=x+y-\frac{\mu}{\beta}\ln x
+}
+\]
+is conserved along every trajectory with $x>0$.
+
+\end{enumerate}
+
+\end{document}
