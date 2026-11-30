@@ -1,0 +1,1177 @@
+ \documentclass[a4paper, 12pt]{article}
+\usepackage{amssymb,amsfonts,amsmath}
+\usepackage{bm}
+
+\usepackage{graphicx}
+
+\addtolength{\oddsidemargin}{-.875in}
+\addtolength{\evensidemargin}{-.875in}
+\addtolength{\textwidth}{1.75in}
+\addtolength{\topmargin}{-.875in}
+\addtolength{\textheight}{1.75in}
+
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb{R}}
+
+
+\usepackage{ascmac} % textbox
+
+\usepackage{color}
+%\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\add}[1]{\textcolor{blue}{#1}}
+%\newcommand{\naoki}[1]{\textcolor{green}{\bf [Naoki: #1]}}
+% \newcommand{\del}[1]{\textcolor{red}{#1}}
+
+\usepackage[normalem]{ulem}
+\newcommand{\del}[1]{\textcolor{red}{\sout{#1}}}
+
+\begin{document}
+% \pagestyle{plain}
+
+\begin{center}
+\begin{large}
+\textbf{Homework \#1 ---  MATH 463 (Mathematical Biology)\\
+Self-study problems with solutions\\
+Section 2: One-dimensional ODEs}
+\end{large}\\
+\end{center}
+
+%\title{MATH 463 Mathematical Biology\\
+%
+\begin{screen}
+\begin{itemize}
+\item Due 9/16/2026, \textbf{Wednesday}, 11:59pm. Submit on Gradescope.
+\end{itemize}
+\end{screen}
+
+
+Disclosure first: I generated this by AI (Claude Opus 5.5 and U-M ChatGPT) and verified it. This has a huge reason. It is not to compromise your learning. Quite the opposite. I explain it in the class meeting on 9/9 Wed. The problems are related to my section 2 lecture notes and the book by Steven H. Strogatz (``Nonlinear Dynamics and Chaos'', second edition, CRC Press, 2015), sections 2.1--2.3.
+
+Goals of this (and other homework assignments):
+\begin{itemize}
+\item Master mathematical techniques learned in class, preparing for midterm exams and giving you appropriate knowledge for projects.
+	\begin{itemize}
+	\item You can master math only through practicing.
+	\end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+
+\item Self-study at least three of the following problems. Include at least one of Problems 6, 7, and 8. Submit your work, such as hand-written notes or typed notes, as a single pdf (yes, pdf).
+	\begin{itemize}
+	\item I do not grade what you submit. It is important you work on it and understand it. Your understanding and mastery are the goal rather than
+	me finding small or large errors to subtract 0.5 or more points. Then, you automatically get 5/5 points.
+	\item Except for any problems that need calculator/coding, they can be regarded as mock midexam questions. Therefore, if you just attempt three problems now, the remaining problems would be appropriate review materials towards the midterm exam.
+	\end{itemize}
+	
+\item If you do not understand some of the questions or answers, feed them to AI to ask it to explain it to you. This is why I include .tex in addition to .pdf (The AI tools probably read .tex better than .pdf). Repeat it until you really get it. 
+You can certainly use my office hours, and I welcome any of you! However, for this level of math, AIs would answer you better and faster. Of course, if you want to see me, do use office hours (or talk to me after any class meeting). If you use AI to aid your learning in this way,
+though reporting this activity is not mandatory, I would like to hear what you did it, and how you felt about it (good or bad, etc.). So, please submit your opinions if you use it. (If your math is strong enough such that you are comfortable with the answers below and you do not therefore need to ask the AI, that's fine. You can skip this question.)
+	\begin{itemize}
+	\item Which AI you use matters. Use U-M ChatGPT (if you personally subscribe either \$20 or \$100 versions of ChatGPT, they are probably better, but not the cheaper or free versions). 
+	\item Currently, ChatGPT is significantly better than others in math (except LEAN).
+	\item You can regard that U-M ChatGPT does not make mistakes at this level of math. In doubt (if you find some awkward math etc.), don't hesitate to report to me.
+	\item What prompt text you use matters. Be specific. Decompose what you do not understand into small pieces and ask them one by one. I encourage you to post tips on Canvas.
+	\item Feeding .tex rather than .pdf of this document is important. I share both .tex and .pdf on Canvas.
+	\item Asking them to produce an easier problem and answers may help you.
+	\end{itemize}
+
+\end{enumerate}
+
+\newpage
+
+\section*{Problems}
+
+\subsection*{Problem 1. Exponential growth: solution, data fitting, phase portrait}
+
+Consider the linear ODE
+\[
+P'=rP,
+\]
+where $r$ is a constant.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find the solution satisfying $P(0)=P_0$. Though I said in class that solving ODEs is not a main goal of this course, you need to be able to solve this because this is one of the first things you would learn in a differential equation course. (This course has a differential equation course as a prerequisite. If you are not confident, you should study some of that.)
+\item Suppose $r=0.2$ and $P_0=10$. Find $P(5)$ using a calculator or coding.
+\item Draw the phase portrait of $P'=rP$ on the whole real line, once for
+$r>0$ and once for $r<0$. Classify the equilibrium $P=0$ in each case.
+\item Now suppose that measurements of a bacterial population give
+$P(0)=50$ and $P(4)=100$, with time measured in hours. Find $r$, and find the
+time at which the population reaches $200$. This needs a calculator/coding.
+\item Explain why plotting $\ln P(t)$ against $t$ gives a straight line, and say
+what its slope and intercept are.
+\end{enumerate}
+
+\subsection*{Problem 2. Logistic growth: phase portrait, solution, and the shape of the curve}
+
+Consider the logistic equation
+\[
+P'=rP\left(1-\frac{P}{K}\right),
+\]
+where $r>0$ and $K>0$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find all equilibria.
+\item Draw the phase portrait for $P\ge 0$ and classify each equilibrium.
+\item Describe the qualitative behavior of $P(t)$ when $0<P(0)<K$, and when
+$P(0)>K$.
+\item Find the explicit solution satisfying $P(0)=P_0>0$. This is a bit higher differential equation skill. Nice to review/learn the methods if you are not confident.
+\item Show that, if $0<P_0<K/2$, the graph of $P(t)$ is concave up for
+$P<K/2$ and concave down for $P>K/2$, so that the solution curve is S-shaped
+with an inflection point at $P=K/2$. What happens instead if
+$K/2<P_0<K$?
+\end{enumerate}
+
+\subsection*{Problem 3. Constant harvesting and the saddle-node bifurcation}
+
+Consider logistic growth with harvesting at a constant rate:
+\[
+P'=rP\left(1-\frac{P}{K}\right)-h,
+\]
+where $r>0$, $K>0$, and $h\ge 0$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find the equilibria as functions of $h$.
+\item Determine for which values of $h$ there are two, one, or no equilibria.
+\item For $0<h<rK/4$, draw the phase portrait and classify the two equilibria.
+\item Draw the phase portrait for $h=rK/4$ and for $h>rK/4$, and classify the
+equilibria that exist.
+\item Explain why $h=rK/4$ is called a bifurcation value, and interpret the
+result biologically.
+\end{enumerate}
+
+\subsection*{Problem 4. Proportional harvesting and the transcritical bifurcation}
+
+Consider logistic growth with harvesting proportional to the population size:
+\[
+P'=rP\left(1-\frac{P}{K}\right)-hP,
+\]
+where $r>0$, $K>0$, and $h\ge 0$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Factor the right-hand side and find all equilibria.
+\item Using phase portraits, classify the equilibria in the three cases
+$0<h<r$, $h=r$, and $h>r$.
+\item Explain why $h=r$ is called a transcritical bifurcation point.
+\item Compare constant harvesting and proportional harvesting. Which is safer
+for the harvested population, and why?
+\end{enumerate}
+
+\subsection*{Problem 5. The Allee effect}
+
+Consider the logistic model with an Allee effect,
+\[
+P'=rP\left(1-\frac{P}{K}\right)\left(\frac{P}{A}-1\right),
+\]
+where $r>0$ and $0<A<K$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find all equilibria.
+\item Determine the sign of $P'$ on $(0,A)$, $(A,K)$, and $(K,\infty)$, and draw
+the phase portrait.
+\item Classify each equilibrium.
+\item Describe the long-term behavior for $0<P(0)<A$, for $A<P(0)<K$, and for
+$P(0)>K$.
+\item Explain in what sense this model implements the Allee effect, and contrast
+it with the plain logistic model of Problem 2.
+\end{enumerate}
+
+\subsection*{Problem 6. Logistic growth with immigration}
+
+A population grows logistically and, in addition, receives immigrants at a
+constant rate:
+\[
+P'=rP\left(1-\frac{P}{K}\right)+s,
+\]
+where $r>0$, $K>0$, and $s>0$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find all equilibria.
+\item Show that exactly one of them is biologically meaningful.
+\item Determine its stability from the phase portrait, and describe the
+long-term behavior of $P(t)$ for every $P(0)\ge 0$.
+\item Explain how immigration changes the behavior near $P=0$, compared with the
+plain logistic model.
+\item The lecture notes ask, in the discussion of constant harvesting, what
+happens when $h<0$. Answer that question using this problem.
+\end{enumerate}
+
+\subsection*{Problem 7. A genetic switch: phase portrait of a model not in the lecture notes}
+
+In many organisms a gene codes for a protein that activates its own production.
+Let $x(t)\ge 0$ be the concentration of that protein, scaled so that the model
+reads
+\[
+x'=\frac{x^{2}}{1+x^{2}}-kx,
+\]
+where $k>0$. The first term is the rate of production, which saturates at $1$
+for large $x$ and which is small for small $x$ because two protein molecules
+must come together to switch the gene on. The second term is degradation, at a
+rate proportional to how much protein is present.
+
+\begin{enumerate}[label=(\alph*)]
+\item Show that $x=0$ is always an equilibrium, and find an equation satisfied
+by the positive equilibria.
+\item Sketch the production term $x^{2}/(1+x^{2})$ and the degradation term $kx$
+on the same axes. Using this picture, determine for which values of $k$ there
+are $0$, $1$, or $2$ positive equilibria. Confirm your answer algebraically.
+\item Draw the phase portrait and classify all equilibria for $0<k<1/2$, for
+$k=1/2$, and for $k>1/2$.
+\item Interpret the result biologically. What kind of bifurcation occurs at
+$k=1/2$?
+\end{enumerate}
+
+\subsection*{Problem 8. Competition between two languages}
+
+Abrams and Strogatz (2003) modeled the decline of endangered languages such as
+Welsh, Scottish Gaelic, and Quechua as follows. Two languages, X and Y, compete
+for speakers. Let $x(t)$ be the fraction of the population speaking X, so that
+$0\le x\le 1$ and $1-x$ is the fraction speaking Y. Everyone speaks exactly one
+of the two languages. Individuals switch from Y to X at a rate that increases
+with both the number of X speakers and a parameter $s$, the perceived status of
+X, and symmetrically for switching from X to Y with status $1-s$. Taking the
+dependence on the number of speakers to be quadratic, one obtains
+\[
+x'=s(1-x)x^{2}-(1-s)x(1-x)^{2},
+\]
+where $0<s<1$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Show that the right-hand side factors as
+\[
+x'=x(1-x)\left[x-(1-s)\right].
+\]
+\item Find all equilibria in $[0,1]$.
+\item Draw the phase portrait on $[0,1]$ and classify the equilibria.
+\item Describe what happens in the long run as a function of $x(0)$, and explain
+how the threshold moves as the status $s$ of language X increases.
+\item What does the model predict about two languages coexisting indefinitely?
+\end{enumerate}
+
+\subsection*{Problem 9. The logistic map: why discrete time is different}
+
+The lecture notes mention the logistic map,
+\[
+P_{t+1}=rP_{t}\left(1-P_{t}\right),
+\]
+where $t=0,1,2,\ldots$ and $0<r\le 4$, so that $P_t$ stays in $[0,1]$ whenever
+$P_{0}$ does. A fixed point is a value $P^{*}$ with $P_{t}=P^{*}$ for all $t$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Find all fixed points, and say for which $r$ the nonzero one is
+biologically meaningful.
+\item Take $r=2.5$ and $P_{0}=0.1$ and compute $P_{1},\ldots,P_{6}$ numerically.
+What do you observe?
+\item Take $r=3.5$ and $P_{0}=0.1$ and do the same. Compare with (b).
+\item In a one-dimensional ODE $P'=f(P)$, a solution can never overshoot an
+equilibrium, and oscillations are impossible. Explain why the phase-portrait
+reasoning that gives this conclusion does not apply to a map, and why that
+is what makes (c) possible.
+\end{enumerate}
+
+\newpage
+
+\section*{Solutions}
+
+\subsection*{Solution to Problem 1}
+
+\begin{enumerate}[label=(\alph*)]
+\item Separate the variables:
+\[
+\frac{dP}{P}=r\dd t.
+\]
+Integrating both sides gives
+\[
+\ln|P|=rt+C,
+\]
+so that $|P| = e^{C}e^{rt}$, that is, $P(t)=\tilde{C}e^{rt}$ for a constant
+$\tilde{C}$. Setting $t=0$ gives $\tilde{C}=P_0$. Therefore,
+\[
+\boxed{P(t)=P_0e^{rt}.}
+\]
+
+\item With $r=0.2$, $P_0=10$, and $t=5$ we get
+\[
+P(5)=10e^{0.2\cdot 5}=10e,
+\]
+so
+\[
+\boxed{P(5)=10e\approx 27.18.}
+\]
+
+\item The right-hand side is $f(P)=rP$, whose graph is a straight line through
+the origin with slope $r$. The only equilibrium is $P=0$.
+
+If $r>0$, then $f(P)>0$ for $P>0$ and $f(P)<0$ for $P<0$. The arrows on the
+phase line therefore point away from the origin on both sides:
+\[
+\longleftarrow\ \circ\ \longrightarrow \qquad (r>0).
+\]
+Hence $P=0$ is unstable, and $|P(t)|$ grows without bound.
+
+If $r<0$, the signs are reversed, $f(P)<0$ for $P>0$ and $f(P)>0$ for $P<0$, so
+both arrows point toward the origin:
+\[
+\longrightarrow\ \bullet\ \longleftarrow \qquad (r<0),
+\]
+and $P=0$ is stable. Consistently with this, $P(t)=P_0e^{rt}\to 0$ as
+$t\to\infty$ when $r<0$.
+
+Therefore,
+\[
+\boxed{P=0 \text{ is unstable if } r>0, \text{ and stable if } r<0.}
+\]
+
+\item By part (a), $P(t)=50e^{rt}$. Imposing $P(4)=100$ gives
+\[
+100=50e^{4r}, \qquad\text{so}\qquad 2=e^{4r},
+\]
+and taking logarithms,
+\[
+\ln 2 = 4r,
+\qquad\text{so}\qquad
+\boxed{r=\frac{\ln 2}{4}\approx 0.173\ \text{per hour}.}
+\]
+Equivalently, $P(t)=50\cdot 2^{t/4}$: the population doubles every $4$ hours.
+
+To reach $200$, we need
+\[
+200=50\cdot 2^{t/4},
+\qquad\text{so}\qquad
+4=2^{t/4}.
+\]
+Since $4=2^2$, we need $t/4=2$, hence
+\[
+\boxed{t=8 \ \text{hours}.}
+\]
+This is also obvious from the doubling time: two doublings take $8$ hours.
+
+\item Take the natural logarithm of $P(t)=P_0e^{rt}$:
+\[
+\ln P(t)=\ln P_0+rt.
+\]
+The right-hand side is a linear (affine) function of $t$, with slope $r$ and
+intercept $\ln P_0$. So a semi-log plot of the data turns exponential growth
+into a straight line, and the growth rate can be read off as the slope. This is
+the standard way to check whether measured data are consistent with exponential
+growth, and to estimate $r$ if they are.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 2}
+
+\begin{enumerate}[label=(\alph*)]
+\item Equilibria satisfy
+\[
+rP\left(1-\frac{P}{K}\right)=0.
+\]
+Since $r>0$, either $P=0$ or $1-P/K=0$, that is, $P=K$. Hence
+\[
+\boxed{P=0,\qquad P=K.}
+\]
+
+\item Let
+\[
+f(P)=rP\left(1-\frac{P}{K}\right).
+\]
+The graph of $f$ is a downward-opening parabola with roots at $P=0$ and $P=K$,
+and with its maximum at the midpoint $P=K/2$, where
+$f(K/2)=rK/4$.
+
+For $0<P<K$ we have $P>0$ and $1-P/K>0$, so $f(P)>0$ and the arrow points to
+the right. For $P>K$ we have $1-P/K<0$, so $f(P)<0$ and the arrow points to the
+left. The phase line therefore looks like
+\[
+\circ \ \longrightarrow \ \bullet \ \longleftarrow,
+\]
+with the open circle at $P=0$ and the filled circle at $P=K$. Arrows point away
+from $P=0$ and toward $P=K$ from both sides, so
+\[
+\boxed{P=0 \text{ is unstable},\qquad P=K \text{ is stable}.}
+\]
+
+\item If $0<P(0)<K$, then $P'>0$, so $P(t)$ increases. It cannot cross $P=K$,
+because $P=K$ is itself a solution and solutions cannot cross. As $P$ approaches
+$K$, the factor $1-P/K$ approaches $0$, so the growth slows down. Hence
+$P(t)\to K$ as $t\to\infty$.
+
+If $P(0)>K$, then $P'<0$, so $P(t)$ decreases, again approaching $K$ from above.
+Therefore,
+\[
+\boxed{P(t)\to K \text{ as } t\to\infty \text{ for every } P(0)>0.}
+\]
+The only exception is $P(0)=0$, which stays at $0$ forever: the model does not
+allow a population to appear out of nothing.
+
+\item The solution is the logistic function
+\[
+\boxed{
+P(t)=\frac{K}{1+Ae^{-rt}},
+\qquad
+A=\frac{K-P_0}{P_0}.
+}
+\]
+To check that this is right, note first that at $t=0$,
+\[
+P(0)=\frac{K}{1+A}=\frac{K}{1+\frac{K-P_0}{P_0}}
+=\frac{K}{\frac{P_0+K-P_0}{P_0}}
+=\frac{KP_0}{K}=P_0,
+\]
+as required. Second, differentiating,
+\[
+P'(t)=\frac{K\,rAe^{-rt}}{\left(1+Ae^{-rt}\right)^{2}},
+\]
+while
+\[
+rP\left(1-\frac{P}{K}\right)
+=r\,\frac{K}{1+Ae^{-rt}}\left(1-\frac{1}{1+Ae^{-rt}}\right)
+=r\,\frac{K}{1+Ae^{-rt}}\cdot\frac{Ae^{-rt}}{1+Ae^{-rt}},
+\]
+which is the same expression. Note that as $t\to\infty$, $e^{-rt}\to 0$ and
+$P(t)\to K$, in agreement with part (c).
+
+\item Differentiate $P'=f(P)$ once more with respect to $t$, using the chain
+rule:
+\[
+P''=\frac{d}{dt}f(P(t))=f'(P)\,P'=f'(P)\,f(P).
+\]
+Here
+\[
+f'(P)=r\left(1-\frac{2P}{K}\right).
+\]
+Suppose $0<P<K$, so that $f(P)>0$. Then the sign of $P''$ is the sign of
+$f'(P)$, that is, the sign of $1-2P/K$. Hence
+\[
+P''>0 \text{ for } 0<P<\frac{K}{2},
+\qquad
+P''<0 \text{ for } \frac{K}{2}<P<K.
+\]
+So if the population starts below $K/2$, its graph is concave up while
+$P<K/2$ (growth accelerates), and concave down after it passes $K/2$ (growth
+decelerates toward $K$). The inflection point occurs exactly when $P=K/2$,
+which is also where $f$ attains its maximum, that is, where the population grows
+fastest. This is the S-shaped, or sigmoid, curve.
+
+If instead $K/2<P_0<K$, the solution starts on the decelerating side. Then
+$P''<0$ for all $t$, the graph is concave down throughout, and there is no
+inflection point and no S shape: the curve simply saturates.
+
+\[
+\boxed{
+\text{The logistic curve is S-shaped only when } 0<P_0<\frac{K}{2}.
+}
+\]
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 3}
+
+\begin{enumerate}[label=(\alph*)]
+\item Equilibria satisfy
+\[
+rP\left(1-\frac{P}{K}\right)-h=0,
+\]
+that is,
+\[
+-\frac{r}{K}P^2+rP-h=0.
+\]
+By the quadratic formula,
+\[
+P=\frac{-r\pm\sqrt{r^2-4\left(\frac{r}{K}\right)h}}{-2r/K}
+=\frac{K}{2}\mp\frac{K}{2r}\sqrt{r^{2}-\frac{4rh}{K}}.
+\]
+Therefore,
+\[
+\boxed{
+P_{1}=\frac{K}{2}-\frac{K}{2r}\sqrt{r^{2}-\frac{4rh}{K}},
+\qquad
+P_{2}=\frac{K}{2}+\frac{K}{2r}\sqrt{r^{2}-\frac{4rh}{K}}.
+}
+\]
+
+\item Everything depends on the discriminant $r^{2}-4rh/K$. Since $r>0$,
+\[
+r^{2}-\frac{4rh}{K}>0
+\iff
+r>\frac{4h}{K}
+\iff
+h<\frac{rK}{4}.
+\]
+Hence
+\[
+\boxed{
+\begin{cases}
+0\le h<\dfrac{rK}{4}: & \text{two equilibria } P_1<P_2,\\[0.6em]
+h=\dfrac{rK}{4}: & \text{one equilibrium } P=\dfrac{K}{2},\\[0.6em]
+h>\dfrac{rK}{4}: & \text{no equilibria}.
+\end{cases}
+}
+\]
+
+\item Let
+\[
+f(P)=rP\left(1-\frac{P}{K}\right)-h.
+\]
+Geometrically, this is the logistic parabola from Problem 2 shifted downward by
+$h$. It is still a downward-opening parabola, so its graph is negative to the
+left of its smaller root, positive between the roots, and negative to the right
+of its larger root:
+\[
+f(P)<0 \text{ for } P<P_1,
+\qquad
+f(P)>0 \text{ for } P_1<P<P_2,
+\qquad
+f(P)<0 \text{ for } P>P_2.
+\]
+The phase line is
+\[
+\longleftarrow \ \circ \ \longrightarrow \ \bullet \ \longleftarrow,
+\]
+with the open circle at $P_1$ and the filled circle at $P_2$. Arrows point away
+from $P_1$ on both sides and toward $P_2$ on both sides, so
+\[
+\boxed{P_1 \text{ is unstable},\qquad P_2 \text{ is stable}.}
+\]
+Consequently, if $P(0)>P_1$ the population settles at $P_2$, whereas if
+$P(0)<P_1$ then $P'<0$ and the population crashes: it reaches $0$ in finite time
+and, within this model, keeps decreasing. Of course, once $P$ reaches $0$ the
+model has left its range of biological validity, and one should simply say that
+the population goes extinct.
+
+\item If $h=rK/4$, the parabola is tangent to the horizontal axis at
+$P=K/2$, so $f(P)\le 0$ for all $P$, with equality only at $P=K/2$. Every arrow
+therefore points to the left:
+\[
+\longleftarrow \ \text{\textcolor{gray}{$\bullet$}} \ \longleftarrow .
+\]
+Solutions starting above $K/2$ decrease toward $K/2$, while solutions starting
+below $K/2$ decrease away from it. Hence
+\[
+\boxed{P=\frac{K}{2}\ \text{is half stable (semistable): stable from above, unstable from below}.}
+\]
+
+If $h>rK/4$, the parabola lies entirely below the axis, so $f(P)<0$ for all $P$.
+There are no equilibria and every solution decreases:
+\[
+\boxed{\text{the population declines to extinction from every initial condition}.}
+\]
+
+\item As $h$ increases through $rK/4$, the two equilibria $P_1$ and $P_2$ move
+toward each other, collide at $P=K/2$, and then disappear. The number of
+equilibria, and therefore the qualitative shape of the phase portrait, changes
+at $h=rK/4$. A qualitative change of this kind, produced by varying a parameter,
+is called a bifurcation, and this particular one, in which two equilibria
+collide and annihilate, is a saddle-node bifurcation.
+
+Biologically, the logistic growth term $rP(1-P/K)$ is the number of individuals
+the population can add per unit time, and it is largest at $P=K/2$, where its
+value is
+\[
+r\cdot\frac{K}{2}\left(1-\frac{1}{2}\right)=\frac{rK}{4}.
+\]
+So $rK/4$ is the maximum rate at which the population can possibly replace
+losses. If we harvest faster than that, no population size can keep up, and the
+stock collapses no matter how large it was to begin with. Hence
+\[
+\boxed{h\le\frac{rK}{4}\ \text{is required for sustainable harvesting}.}
+\]
+Note also that harvesting at a rate just below the maximum is dangerous even
+though an equilibrium exists: as $h\uparrow rK/4$, the unstable equilibrium
+$P_1$ rises toward $K/2$, so the population can tolerate smaller and smaller
+disturbances before it crashes.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 4}
+
+\begin{enumerate}[label=(\alph*)]
+\item Expanding and collecting terms,
+\[
+P'=rP-\frac{r}{K}P^{2}-hP=(r-h)P-\frac{r}{K}P^{2},
+\]
+so
+\[
+\boxed{P'=P\left[(r-h)-\frac{r}{K}P\right].}
+\]
+Setting this to zero gives $P=0$, or $(r-h)-\frac{r}{K}P=0$, that is,
+$P=K(1-h/r)$. Hence
+\[
+\boxed{P=0,\qquad P=K\left(1-\frac{h}{r}\right).}
+\]
+Note that $P=0$ is an equilibrium for every $h$: with proportional harvesting,
+an empty population stays empty.
+
+\item Write $f(P)=P\left[(r-h)-\frac{r}{K}P\right]$, again a downward-opening
+parabola in $P$, with roots at $0$ and $K(1-h/r)$.
+
+\textbf{Case 1: $0<h<r$.} Then $K(1-h/r)>0$, so the two roots are $0$ and a
+positive number, in that order. The parabola is positive between its roots and
+negative outside them, so
+\[
+f(P)>0 \text{ on } \left(0,\ K\left(1-\tfrac{h}{r}\right)\right),
+\qquad
+f(P)<0 \text{ for } P>K\left(1-\tfrac{h}{r}\right).
+\]
+The phase line is
+\[
+\circ \ \longrightarrow \ \bullet \ \longleftarrow ,
+\]
+so
+\[
+\boxed{
+P=0 \text{ is unstable},
+\qquad
+P=K\left(1-\frac{h}{r}\right) \text{ is stable}.
+}
+\]
+This is the logistic picture again, with the carrying capacity reduced from $K$
+to $K(1-h/r)$.
+
+\textbf{Case 2: $h=r$.} The equation becomes
+\[
+P'=-\frac{r}{K}P^{2},
+\]
+and the two roots have merged at $P=0$. Now $P'<0$ for every $P\ne 0$, so both
+arrows point to the left. For $P>0$ the solutions decrease toward $0$; for
+$P<0$, which is not biologically meaningful but is what makes the equilibrium
+half stable, they move away from $0$. Hence
+\[
+\boxed{P=0 \text{ is half stable, and every biologically meaningful solution decays to } 0.}
+\]
+
+\textbf{Case 3: $h>r$.} Now $r-h<0$, so for $P>0$,
+\[
+(r-h)-\frac{r}{K}P<0,
+\]
+and hence $P'<0$: all positive solutions decrease to $0$. The other equilibrium
+$K(1-h/r)$ is negative and therefore not biologically meaningful, although it is
+what makes $P=0$ stable rather than half stable in the mathematical picture.
+Thus
+\[
+\boxed{P=0 \text{ is stable, and the population is harvested to extinction}.}
+\]
+
+\item The two branches of equilibria are $P=0$ and $P=K(1-h/r)$. Plotted
+against $h$, the first is a horizontal line and the second is a decreasing line
+that hits $0$ exactly at $h=r$. So the two branches cross at $h=r$. For $h<r$
+the branch $P=0$ is unstable and the other branch, which is positive, is stable;
+for $h>r$ the branch $P=0$ is stable and the other branch, now negative, is
+unstable. In other words, the two equilibria do not disappear; they pass through
+each other and exchange stability. That is exactly what defines a transcritical
+bifurcation.
+
+\item With constant harvesting, $h$ individuals are removed per unit time
+regardless of how few are left. With proportional harvesting, $hP$ individuals
+are removed, which becomes small automatically when the population is small.
+This built-in feedback is what makes the two models behave so differently:
+
+\begin{itemize}[leftmargin=1.5em]
+\item Constant harvesting undergoes a saddle-node bifurcation. There is an
+unstable equilibrium $P_1>0$ below which the population crashes, and when $h$
+exceeds $rK/4$ the stable equilibrium vanishes abruptly, so the collapse happens
+suddenly and cannot be reversed by a small reduction of $h$.
+
+\item Proportional harvesting undergoes a transcritical bifurcation. The stable
+positive equilibrium $K(1-h/r)$ shrinks continuously to $0$ as $h\to r$, and
+for $P>0$ the population never crashes to extinction as long as $h<r$, no matter
+how small $P(0)$ is.
+\end{itemize}
+
+So proportional harvesting is much safer for the harvested population. It is
+also more realistic: catching a fixed fraction of a stock corresponds to a fixed
+fishing effort, whereas catching a fixed number regardless of abundance
+corresponds to a quota that ignores how many fish are actually there.
+\[
+\boxed{
+\begin{aligned}
+&\text{Constant harvesting: saddle-node, sudden collapse.}\\
+&\text{Proportional harvesting: transcritical, gradual decline.}
+\end{aligned}
+}
+\]
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 5}
+
+\begin{enumerate}[label=(\alph*)]
+\item The right-hand side is already factored, so it vanishes when $P=0$, when
+$1-P/K=0$, or when $P/A-1=0$. Hence
+\[
+\boxed{P=0,\qquad P=A,\qquad P=K.}
+\]
+
+\item Since $r>0$, the sign of $P'$ is the product of the signs of the three
+factors $P$, $1-P/K$, and $P/A-1$.
+
+For $0<P<A$: $P>0$, and $1-P/K>0$ since $P<A<K$, and $P/A-1<0$. The product of
+two positive numbers and one negative number is negative, so $P'<0$.
+
+For $A<P<K$: $P>0$, $1-P/K>0$, and now $P/A-1>0$. Hence $P'>0$.
+
+For $P>K$: $P>0$, $1-P/K<0$, and $P/A-1>0$. Hence $P'<0$.
+
+\[
+\boxed{
+P'<0 \text{ on } (0,A),\qquad
+P'>0 \text{ on } (A,K),\qquad
+P'<0 \text{ on } (K,\infty).
+}
+\]
+The phase line is therefore
+\[
+\bullet \ \longleftarrow \ \circ \ \longrightarrow \ \bullet \ \longleftarrow ,
+\]
+with the marks at $P=0$, $P=A$, and $P=K$.
+
+\item Reading the arrows:
+\begin{itemize}[leftmargin=1.5em]
+\item just to the right of $P=0$ the arrow points left, toward $0$, so $P=0$
+is stable as far as biologically meaningful states $P\ge 0$ are concerned;
+\item the arrows on both sides of $P=A$ point away from $A$, so $P=A$ is
+unstable;
+\item the arrows on both sides of $P=K$ point toward $K$, so $P=K$ is stable.
+\end{itemize}
+\[
+\boxed{
+P=0 \text{ stable (from the right)},\quad
+P=A \text{ unstable},\quad
+P=K \text{ stable}.
+}
+\]
+
+\item If $0<P(0)<A$, then $P'<0$ throughout, and $P(t)\to 0$: the population
+goes extinct.
+
+If $A<P(0)<K$, then $P'>0$, and the population increases toward $K$, so
+$P(t)\to K$.
+
+If $P(0)>K$, then $P'<0$, and the population decreases toward $K$, so again
+$P(t)\to K$.
+\[
+\boxed{
+P(t)\to 0 \text{ if } P(0)<A,
+\qquad
+P(t)\to K \text{ if } P(0)>A.
+}
+\]
+
+\item The Allee effect is the phenomenon that a population needs to be large
+enough in order to grow at all: at very low density individuals have trouble
+finding mates, cooperative behaviors such as group defense or communal foraging
+break down, and so on. In this model, that is exactly what happens for $P<A$,
+where the per capita growth rate
+\[
+\frac{P'}{P}=r\left(1-\frac{P}{K}\right)\left(\frac{P}{A}-1\right)
+\]
+is negative. The threshold $A$ is called the critical density, or Allee
+threshold.
+
+Contrast this with the logistic model of Problem 2, where $P=0$ is unstable and
+every positive initial condition, however small, leads to $P(t)\to K$. There, a
+handful of individuals is always enough to rebuild the population. Here, the
+system is bistable: extinction and the carrying capacity are both stable, and
+which one is reached depends on whether the initial population is below or above
+$A$. This has a sharp practical consequence in conservation biology, namely that
+a species can be doomed even when a nonzero population still remains, so a
+reintroduction effort must release enough individuals at once to clear the
+threshold $A$.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 6}
+
+\begin{enumerate}[label=(\alph*)]
+\item Equilibria satisfy
+\[
+rP\left(1-\frac{P}{K}\right)+s=0,
+\qquad\text{that is,}\qquad
+-\frac{r}{K}P^{2}+rP+s=0.
+\]
+Multiplying by $-K/r$ clears the fractions:
+\[
+P^{2}-KP-\frac{Ks}{r}=0.
+\]
+By the quadratic formula,
+\[
+\boxed{
+P_{1}=\frac{K-\sqrt{K^{2}+\frac{4Ks}{r}}}{2},
+\qquad
+P_{2}=\frac{K+\sqrt{K^{2}+\frac{4Ks}{r}}}{2}.
+}
+\]
+
+\item Since $s>0$, $r>0$, and $K>0$,
+\[
+K^{2}+\frac{4Ks}{r}>K^{2},
+\qquad\text{so}\qquad
+\sqrt{K^{2}+\frac{4Ks}{r}}>K.
+\]
+Therefore $K-\sqrt{K^{2}+4Ks/r}<0$, so $P_{1}<0$, which is not a possible
+population size. On the other hand $P_2>K/2>0$. Hence there is exactly one
+biologically meaningful equilibrium,
+\[
+\boxed{
+P^{*}=\frac{K+\sqrt{K^{2}+\frac{4Ks}{r}}}{2}\ >\ K.
+}
+\]
+Note also that $P^*>K$: immigration lets the population sit permanently above
+the carrying capacity, because losses due to crowding are continually made good
+by new arrivals.
+
+\item Let
+\[
+f(P)=rP\left(1-\frac{P}{K}\right)+s,
+\]
+which is the logistic parabola shifted upward by $s$. It is still a
+downward-opening parabola, and its two roots are $P_1<0<P^{*}$. A
+downward-opening parabola is positive strictly between its roots and negative
+outside them, so on the biologically meaningful half-line,
+\[
+f(P)>0 \text{ for } 0\le P<P^{*},
+\qquad
+f(P)<0 \text{ for } P>P^{*}.
+\]
+Note in particular $f(0)=s>0$. The phase line for $P\ge 0$ is
+\[
+\longrightarrow \ \bullet \ \longleftarrow ,
+\]
+with the filled circle at $P^{*}$. All arrows point toward $P^*$, so
+\[
+\boxed{P^{*} \text{ is stable, and } P(t)\to P^{*} \text{ for every } P(0)\ge 0.}
+\]
+
+\item In the plain logistic model, $P=0$ is an equilibrium, and it is unstable.
+Here $f(0)=s>0$, so $P=0$ is not an equilibrium at all: even from an empty
+habitat the population grows, because immigrants keep arriving. The extinction
+state has been destroyed, not merely destabilized. As a result the model has a
+single globally attracting equilibrium and no threshold behavior whatsoever.
+
+\item Setting $h=-s$ in the constant-harvesting model
+$P'=rP(1-P/K)-h$ gives exactly the present equation. So negative harvesting is
+immigration, or restocking, and this problem is the answer to the lecture
+notes' question: for $h<0$ there is exactly one biologically meaningful
+equilibrium, it exceeds $K$, it is stable, and it attracts all initial
+conditions $P(0)\ge 0$. There is no bifurcation anywhere in the range $h<0$;
+the interesting behavior of the constant-harvesting model all happens for
+$h>0$.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 7}
+
+\begin{enumerate}[label=(\alph*)]
+\item Factor out $x$:
+\[
+x'=f(x)=x\left(\frac{x}{1+x^{2}}-k\right).
+\]
+Hence $f(0)=0$, so $x=0$ is always an equilibrium: with no protein present,
+there is nothing to activate the gene, and nothing to degrade. Any other
+equilibrium satisfies
+\[
+\frac{x}{1+x^{2}}=k,
+\qquad\text{that is,}\qquad
+\boxed{kx^{2}-x+k=0.}
+\]
+
+\item The production curve $x^{2}/(1+x^{2})$ starts at $0$ with zero slope,
+rises through the value $1/2$ at $x=1$, and levels off toward $1$; it is
+S-shaped. The degradation term $kx$ is a straight line through the origin with
+slope $k$. Equilibria are the points where the two graphs cross, since there
+production balances degradation. Both graphs pass through the origin, which is
+the equilibrium $x=0$ found in part (a). See Figure~\ref{fig:switch}(a).
+
+Near the origin the S-curve behaves like $x^{2}$, which is much smaller than
+$kx$, so the line always starts out above the S-curve. Far to the right the
+S-curve levels off at $1$ while the line keeps rising, so the line ends up above
+the S-curve again. Whether they cross in between depends on the slope $k$. If
+$k$ is large, the line stays above the S-curve everywhere and the origin is the
+only intersection. If $k$ is small, the S-curve overtakes the shallow line and
+then falls back below it, giving two intersections at positive $x$. So we expect
+two positive equilibria for small $k$ and none for large $k$, with a borderline
+value of $k$ at which the line is tangent to the S-curve.
+
+Algebraically, solve $kx^{2}-x+k=0$:
+\[
+x=\frac{1\pm\sqrt{1-4k^{2}}}{2k}.
+\]
+These are real if and only if $1-4k^{2}\ge 0$, that is, $k\le 1/2$. When they
+are real, both are positive, since their sum $1/k$ and their product $1$ are
+both positive. Therefore
+\[
+\boxed{
+\begin{cases}
+0<k<\dfrac{1}{2}: & \text{two positive equilibria } x_{-}<x_{+},\\[0.6em]
+k=\dfrac{1}{2}: & \text{one positive equilibrium } x_{-}=x_{+}=1,\\[0.6em]
+k>\dfrac{1}{2}: & \text{no positive equilibrium}.
+\end{cases}
+}
+\]
+The same conclusion follows from the graphical picture: dividing
+$x^{2}/(1+x^{2})=kx$ by $x>0$ gives $x/(1+x^{2})=k$, and the function
+$x/(1+x^{2})$ has maximum value $1/2$, attained at $x=1$. A horizontal line at
+height $k$ therefore meets it twice if $k<1/2$, once if $k=1/2$, and never if
+$k>1/2$. It is worth noting that $x_{-}x_{+}=1$, so the two equilibria are
+reciprocals of each other.
+
+\item Write $f(x)=x\,g(x)$ with
+\[
+g(x)=\frac{x}{1+x^{2}}-k .
+\]
+For $x>0$ the sign of $f$ is the sign of $g$. Now $g(0)=-k<0$ and
+$g(x)\to -k<0$ as $x\to\infty$, and $g$ has the roots $x_{-}$ and $x_{+}$ found
+above.
+
+\textbf{Case $0<k<1/2$.} The function $g$ is negative, then positive, then
+negative, so
+\[
+f(x)<0 \text{ on } (0,x_{-}),
+\qquad
+f(x)>0 \text{ on } (x_{-},x_{+}),
+\qquad
+f(x)<0 \text{ on } (x_{+},\infty).
+\]
+The phase line is
+\[
+\bullet \ \longleftarrow \ \circ \ \longrightarrow \ \bullet \ \longleftarrow ,
+\]
+with the marks at $0$, $x_{-}$, and $x_{+}$. Hence
+\[
+\boxed{
+x=0 \text{ stable},\qquad
+x_{-} \text{ unstable},\qquad
+x_{+} \text{ stable}.
+}
+\]
+This is the same qualitative picture as the Allee model of Problem 5, even
+though the equation looks completely different.
+
+\textbf{Case $k=1/2$.} The line is tangent to the S-curve, so $g(x)\le 0$ for
+all $x\ge 0$, with equality only at $x=1$. Thus $f(x)<0$ for all $x>0$ except
+$x=1$, where $f=0$: every arrow points to the left. Hence
+\[
+\boxed{x=0 \text{ stable},\qquad x=1 \text{ half stable (attracts from above, repels from below)}.}
+\]
+
+\textbf{Case $k>1/2$.} Now $g(x)<0$ for all $x\ge 0$, so $f(x)<0$ for all $x>0$
+and every solution decreases to $0$:
+\[
+\boxed{x=0 \text{ is the only equilibrium, and it attracts all } x(0)\ge 0.}
+\]
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/homework/hw1-gene-switch.png}
+\end{center}
+\caption{Problem 7. (a) Production $x^{2}/(1+x^{2})$ against degradation $kx$;
+equilibria are the intersections. (b) The right-hand side
+$f(x)=x^{2}/(1+x^{2})-kx$ for the same three values of $k$, with the phase line
+for $k=0.35$ superimposed. Filled circles are stable equilibria, open circles
+unstable.}
+\label{fig:switch}
+\end{figure}
+
+\item For $0<k<1/2$, degradation is slow enough that the gene can sustain its
+own expression once it is on. The system is bistable: it has an ``off'' state
+$x=0$ and an ``on'' state $x_{+}$, both stable, separated by the threshold
+$x_{-}$. A cell sitting in the off state stays there under small perturbations,
+but a stimulus that pushes the protein concentration above $x_{-}$, even
+briefly, causes the cell to switch permanently to the on state. This is a
+genetic switch, and it is a standard way for cells to remember a transient
+signal, for instance during differentiation.
+
+As $k$ increases toward $1/2$, degradation gets faster, the threshold $x_{-}$
+rises and the on state $x_{+}$ falls, and at $k=1/2$ the two collide at $x=1$
+and disappear. For $k>1/2$ the switch is gone and the gene can only be off. Two
+equilibria colliding and annihilating as a parameter is varied is precisely a
+saddle-node bifurcation, the same one as in the constant-harvesting model of
+Problem 3, arising here in a completely different biological setting.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 8}
+
+\begin{enumerate}[label=(\alph*)]
+\item Both terms contain a factor $x(1-x)$:
+\[
+x'=s(1-x)x^{2}-(1-s)x(1-x)^{2}
+=x(1-x)\Big[sx-(1-s)(1-x)\Big].
+\]
+Expand the bracket:
+\[
+sx-(1-s)(1-x)=sx-(1-s)+(1-s)x=x\big[s+(1-s)\big]-(1-s)=x-(1-s).
+\]
+Therefore,
+\[
+\boxed{x'=x(1-x)\left[x-(1-s)\right].}
+\]
+The quadratic choice makes the model unusually tractable: the bracket collapses
+to a linear function of $x$.
+
+\item The three factors vanish at $x=0$, $x=1$, and $x=1-s$. Since $0<s<1$, the
+third one satisfies $0<1-s<1$, so all three lie in $[0,1]$ and are distinct:
+\[
+\boxed{x=0,\qquad x^{*}=1-s,\qquad x=1.}
+\]
+Here $x=0$ means that language X has died out and everyone speaks Y, and $x=1$
+means the reverse.
+
+\item On the open interval $(0,1)$ the factor $x(1-x)$ is strictly positive, so
+the sign of $x'$ is the sign of $x-(1-s)$ alone. Hence
+\[
+x'<0 \text{ on } \left(0,\ 1-s\right),
+\qquad
+x'>0 \text{ on } \left(1-s,\ 1\right).
+\]
+The phase line is
+\[
+\bullet \ \longleftarrow \ \circ \ \longrightarrow \ \bullet ,
+\]
+with the marks at $x=0$, $x^{*}=1-s$, and $x=1$. Arrows point away from $x^{*}$
+on both sides and toward the two endpoints, so
+\[
+\boxed{
+x=0 \text{ stable},\qquad
+x^{*}=1-s \text{ unstable},\qquad
+x=1 \text{ stable}.
+}
+\]
+See Figure~\ref{fig:language}.
+
+\item If $x(0)<1-s$, then $x'<0$ throughout and $x(t)\to 0$: language X
+disappears and Y takes over. If $x(0)>1-s$, then $x'>0$ and $x(t)\to 1$:
+language X takes over instead. The threshold $x^{*}=1-s$ is the minimum share of
+speakers that X needs in order to survive.
+
+The threshold depends on status in a very simple way. If X has high status,
+$s$ close to $1$, then $1-s$ is close to $0$, so X survives even when spoken by
+a small minority. If X has low status, $s$ close to $0$, then $1-s$ is close to
+$1$, so X dies out unless it is spoken by almost everybody. This is the
+mechanism the model proposes for language death: a language with low perceived
+social or economic status needs an implausibly large share of speakers just to
+hold its ground, and once it falls below its threshold the decline accelerates
+by itself. If the two languages have equal status, $s=1/2$, the threshold sits
+at $1/2$ and the larger language simply wins.
+
+\item The only equilibrium at which both languages are present is $x^{*}=1-s$,
+and it is unstable. So the model predicts that stable coexistence is impossible:
+any imbalance, however small, grows until one language has driven the other to
+extinction. This prediction is a consequence of the model's strong assumptions,
+in particular that every speaker is monolingual and that the population is well
+mixed. Allowing bilingualism, or spatial and social structure, can restore
+stable coexistence, which is why those extensions have been studied since.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.8\textwidth]{figures/homework/hw1-language.png}
+\end{center}
+\caption{Problem 8. The right-hand side $x'=x(1-x)[x-(1-s)]$ for three values of
+the status parameter $s$, with the phase line for $s=0.3$ superimposed. The
+unstable equilibrium (open circle) sits at $x^{*}=1-s$ and moves to the left as
+$s$ increases, making it easier for language X to survive.}
+\label{fig:language}
+\end{figure}
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 9}
+
+\begin{enumerate}[label=(\alph*)]
+\item A fixed point satisfies
+\[
+P^{*}=rP^{*}\left(1-P^{*}\right).
+\]
+Bring everything to one side and factor:
+\[
+P^{*}\Big[r\left(1-P^{*}\right)-1\Big]=0 .
+\]
+Hence $P^{*}=0$, or $r(1-P^{*})=1$, that is, $1-P^{*}=1/r$, so
+\[
+\boxed{P^{*}=0,\qquad P^{*}=1-\frac{1}{r}.}
+\]
+The second fixed point is positive if and only if $1/r<1$, that is, $r>1$. For
+$r\le 1$ the only fixed point in $[0,1]$ is extinction.
+
+\item With $r=2.5$ the nonzero fixed point is $P^{*}=1-1/2.5=0.6$. Iterating
+$P_{t+1}=2.5\,P_{t}(1-P_{t})$ from $P_0=0.1$:
+\[
+\begin{array}{c|ccccccc}
+t & 0 & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+P_t & 0.1000 & 0.2250 & 0.4359 & 0.6147 & 0.5921 & 0.6038 & 0.5981
+\end{array}
+\]
+For instance, $P_1=2.5\times 0.1\times 0.9=0.225$ and
+$P_2=2.5\times 0.225\times 0.775=0.4359$. The sequence rises past $0.6$, comes
+back below it, and then closes in on $0.6$ from alternating sides, with the
+overshoot shrinking each time. Continuing, $P_7=0.6010$, $P_8=0.5995$. So
+\[
+\boxed{P_t\to P^{*}=0.6 \text{ , with damped oscillations about } P^{*}.}
+\]
+Already this is something a one-dimensional ODE cannot do: the approach to
+equilibrium is not monotonic.
+
+\item With $r=3.5$ the nonzero fixed point is $P^{*}=1-1/3.5=0.7143$. Iterating
+from the same $P_{0}=0.1$:
+\[
+\begin{array}{c|ccccccccc}
+t & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\hline
+P_t & 0.1000 & 0.3150 & 0.7552 & 0.6470 & 0.7993 & 0.5614 & 0.8618 & 0.4168 & 0.8508
+\end{array}
+\]
+The sequence does not settle down at $0.7143$ at all. It keeps jumping across
+the fixed point, and the jumps do not shrink; continuing the iteration, the
+values fall into a repeating cycle of period four, visiting roughly
+$0.50,\ 0.87,\ 0.38,\ 0.83$ over and over. So
+\[
+\boxed{
+\text{for } r=2.5 \text{ the fixed point attracts, whereas for } r=3.5 \text{ it does not}.
+}
+\]
+Increasing $r$ further produces cycles of period $8$, $16$, and so on, and
+eventually chaos, which is the behavior shown in the bifurcation diagram in the
+lecture notes.
+
+\item In the continuous-time system $P'=f(P)$, the solution $P(t)$ is a
+continuous function of $t$. If it were ever to move from one side of an
+equilibrium $P^{*}$ to the other, it would have to pass through the value
+$P^{*}$ itself, by the intermediate value theorem, at some time $t_{0}$. But
+$P(t)\equiv P^{*}$ is itself a solution, and by uniqueness of solutions no other
+solution can be at $P^{*}$ at time $t_{0}$. So a solution can never cross an
+equilibrium. Between consecutive equilibria the sign of $f$ does not change, so
+$P(t)$ is monotonic there, which is exactly why the phase portrait, an arrow per
+interval, tells the whole story, and why overshoot, damped oscillation, and
+periodic solutions are all impossible in one dimension.
+
+For a map, none of this holds. The state jumps from $P_{t}$ to $P_{t+1}$ in one
+step, without visiting the values in between, so it can perfectly well land on
+the far side of a fixed point without ever equaling it. Once overshoot is
+possible, so are oscillation, cycles, and chaos, all of which are ruled out for
+a one-dimensional ODE. Discrete time is therefore not a harmless simplification
+of continuous time: even the very same formula, $rP(1-P)$, produces a tame
+sigmoid curve as an ODE and chaos as a map. Biologically, the discrete version
+is the appropriate one for species with non-overlapping generations, such as
+many insects, which is the setting in which May's 1976 paper introduced the
+logistic map to ecologists.
+\end{enumerate}
+
+\end{document}
+
