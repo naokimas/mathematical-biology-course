@@ -1,8 +1,8 @@
 """
-Figures for qa-section2-revised.tex (MATH 463, section 2 self-study Q&A).
+Figures for hw1_MATH463-Fall2026.tex (MATH 463, section 2 self-study problems).
 
-  fig-gene-switch.png   : autoactivating gene, x' = x^2/(1+x^2) - k x
-  fig-language.png      : Abrams-Strogatz language competition with a = 2,
+  hw1-gene-switch.png   : autoactivating gene (Problem 7), x' = x^2/(1+x^2) - k x
+  hw1-language.png      : Abrams-Strogatz language competition with a = 2 (Problem 8),
                           x' = x(1-x)(x-(1-s))
 """
 import numpy as np
@@ -68,7 +68,7 @@ ax.set_title(r"(b) $x'=\frac{x^2}{1+x^2}-kx$; phase line for $k=0.35$")
 ax.legend(fontsize=9, loc="lower left", framealpha=0.95)
 
 fig.tight_layout()
-fig.savefig("fig-gene-switch.png", dpi=200)
+fig.savefig("hw1-gene-switch.png", dpi=200)
 plt.close(fig)
 
 # ------------------------------------------------------------------- language
@@ -89,7 +89,7 @@ ax.set_ylabel(r"$x'$")
 ax.set_title(r"$x'=x(1-x)\,[x-(1-s)]$; phase line for $s=0.3$")
 ax.legend(fontsize=9, loc="upper left", framealpha=0.95)
 fig.tight_layout()
-fig.savefig("fig-language.png", dpi=200)
+fig.savefig("hw1-language.png", dpi=200)
 plt.close(fig)
 
 print("done")
