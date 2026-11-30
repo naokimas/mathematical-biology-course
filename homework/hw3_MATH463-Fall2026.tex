@@ -1,0 +1,1689 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hrefc}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\usepackage{xcolor}
+\usepackage{ascmac}
+\usepackage[normalem]{ulem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\add}[1]{\textcolor{blue}{#1}}
+\newcommand{\del}[1]{\textcolor{red}{\sout{#1}}}
+
+\begin{document}
+% \pagestyle{plain}
+
+\begin{center}
+\begin{large}
+\textbf{Homework \#3 ---  MATH 463 (Mathematical Biology)\\
+Self-study problems with solutions\\
+Sections 4 and 5: Epidemic dynamics, oscillation and synchronization}
+\end{large}\\
+\end{center}
+
+\begin{screen}
+\begin{itemize}
+\item Due 10/19/2026, \textbf{Monday}, 11:59pm. Submit on Gradescope.
+\end{itemize}
+\end{screen}
+
+As in HW1 and HW2, I generated this with huge help of Claude Opus 5.5. I modified the output of Claude carefully and iteratively. Problems 5, 6, and 8 are related to the book by Steven H. Strogatz (``Nonlinear Dynamics and Chaos'', second edition, CRC Press, 2015), and each of them states how. Problems 1--4 and 7 are not directly related to that book.
+
+Problems 1--4 are on section 4 (epidemic dynamics) and Problems 5--8 are on section 5 (oscillation and synchronization). None of them overlaps with Problem 8 of HW2, which was also on epidemic dynamics.
+
+Overall, some part of this HW (probably one third of the total) is more difficult than what the lecture notes have and what I taught in class, compared to that HW1's difficulty more closely matches the difficulty of the corresponding lecture notes and what I taught in class. You should expect that you don't get those tough questions in the midterm exam. I don't say which questions are specifically ``more difficult'' ones.
+
+\begin{enumerate}
+
+\item Self-study \textbf{at least three} of the following problems. Submit your work, such as hand-written notes or typed notes, as a single pdf (yes, pdf).
+\begin{itemize}
+\item For other instructions and overarching goals of HW, see the face page of HW1.
+\end{itemize}
+
+\end{enumerate}
+
+\textbf{Reminders.}
+\begin{itemize}
+\item For a one-dimensional ODE $x'=f(x)$, an equilibrium $x^*$ (i.e., $f(x^*)=0$) is asymptotically stable if $f'(x^*)<0$ and unstable if $f'(x^*)>0$. This is the one-dimensional case of the Jacobian criterion, and it agrees with the phase portrait, which we used in section 2.
+\item For a two-dimensional system, the equilibrium is asymptotically stable when both eigenvalues of the Jacobian matrix $J$ have negative real parts. For a $2\times 2$ matrix, the characteristic equation is $\lambda^2-\tau\lambda+\Delta=0$, where $\tau$ is the trace and $\Delta$ is the determinant of the matrix, so that $\lambda_1+\lambda_2=\tau$ and $\lambda_1\lambda_2=\Delta$. Therefore, both eigenvalues have negative real parts if and only if $\tau<0$ and $\Delta>0$. If the two eigenvalues are complex, $\lambda=\alpha\pm i\omega$ with $\alpha<0$, the equilibrium is called a stable spiral: the variables approach the equilibrium while oscillating, with the amplitude decaying like $e^{\alpha t}$ and with period $2\pi/\omega$ (see HW2, Problem 2(d)).
+\end{itemize}
+
+\newpage
+
+\section*{Problems}
+
+\subsection*{Problem 1. The SIS model and the critical vaccination coverage}
+
+In the SIS model of the lecture notes, $S(t)$ and $I(t)$ are the fractions of susceptible and infectious individuals, with $S(t)+I(t)=1$, and
+\[
+\frac{dI}{dt}=\beta S I-\mu I,\qquad \frac{dS}{dt}=-\beta SI+\mu I,
+\]
+where $\beta>0$ is the infection rate, and $\mu>0$ is the recovery rate.
+\begin{enumerate}[label=(\alph*)]
+\item Use $S=1-I$ to reduce the model to a single ODE for $I$, and show that this ODE is a logistic equation. What are the effective growth rate and the effective carrying capacity?
+\item Find all equilibria, and determine the stability of each one using $f'(I^*)$. For which values of $\beta$ and $\mu$ is the endemic equilibrium biologically meaningful (that is, $0<I^*\le 1$)?
+\item Now suppose that, before the disease arrives, a fraction $v$ of the population ($0\le v<1$) is vaccinated, and that vaccinated individuals are immune forever. Then $S(t)+I(t)=1-v$. Write the ODE for $I$, and find the condition on $v$ for the disease to die out, assuming that $\beta$ and $\mu$ are given.
+\item The critical vaccination coverage $v_{\rm c}$ is the smallest $v$ for which the disease dies out. Express $v_{\rm c}$ in terms of $R_0=\beta/\mu$, and compute it for seasonal influenza ($R_0=1.3$), COVID-19 (original strain, $R_0=3$), and measles ($R_0=15$). (The computation part would need a calculator or small coding. In the midterm exams, you won't see a question that needs a calculator/coding, and you don't bring in a calculator to the exam.)
+\item What is the endemic level $I^*$ when $v<v_{\rm c}$? Check that it decreases to $0$ as $v$ increases to $v_{\rm c}$.
+\end{enumerate}
+
+\subsection*{Problem 2. An endemic disease: the SIR model with births and deaths}
+
+The SIR model of HW2 has no births or deaths, so every epidemic eventually ends. Real diseases such as measles persisted for centuries, because new susceptible individuals keep being born. Let $s$, $i$, and $r$ be the fractions of susceptible, infectious, and recovered individuals ($s+i+r=1$), and let everybody be born susceptible and die at the same per capita rate $b>0$, independently of their disease status:
+\[
+\frac{ds}{dt}=b-\beta si-bs,
+\qquad
+\frac{di}{dt}=\beta si-(\mu+b)i ,
+\]
+where $\beta>0$ is the infection rate and $\mu>0$ is the recovery rate. (The equation for $r$ is $\frac{dr}{dt}=\mu i-br$, which we will not need, because $r$ does not appear in the two equations above.)
+\begin{enumerate}[label=(\alph*)]
+\item Interpret the three terms of the $s$ equation and the two terms of the $i$ equation. In particular, why does $b$ appear twice in the $s$ equation, and why is the recovery rate of the previous problems, $\mu$, replaced by $\mu+b$ in the $i$ equation?
+\item Find the disease-free equilibrium and the endemic equilibrium (the one with $i>0$). Write your answer in terms of
+\[
+R_0=\frac{\beta}{\mu+b},
+\]
+and state the condition on $R_0$ for the endemic equilibrium to be biologically meaningful.
+\item Compute the Jacobian matrix at the endemic equilibrium. Simplify it using the fact that $\beta s^*=\mu+b$ there, and show that the endemic equilibrium is asymptotically stable whenever it exists. (Hint: use the trace and the determinant, as in the reminder on the first page.)
+\item For a human disease, the birth rate $b$ is tiny compared with the recovery rate $\mu$: people stay infectious for days, but live for decades. Show that in this regime the eigenvalues are complex, so that the equilibrium is a stable spiral (we did not cover classification of equilibria because it belongs to an ODE course. BUt a stable spiral means a trajectory spirals into a stable equilibrium. Stable means that the real part of all eigenvalues is negative. Spiraling means imaginary part of the eigenvalues is nonzero. Imaginary part gives rotation. Review the ODE course/materials if you are not sure.). Also show that the period of the damped oscillation is approximately
+\[
+T\approx\frac{2\pi}{\sqrt{b(\mu+b)(R_0-1)}} .
+\]
+\end{enumerate}
+
+\subsection*{Problem 3. Epidemic threshold on a contact network}
+
+The lecture notes derive, for the SIS model on a contact network with adjacency matrix $A$, the linearized equation near the disease-free state,
+\[
+\frac{d\bm p}{dt}=(\beta A-\mu I)\,\bm p ,
+\]
+where $p_i(t)$ is the probability that node $i$ is infectious and $I$ is the identity matrix. (In this problem, $I$ is the identity matrix, not the number of infectious individuals.)
+\begin{enumerate}[label=(\alph*)]
+\item Suppose $\bm v$ is an eigenvector of $A$ with eigenvalue $\lambda$, and let $\bm p(0)=c\bm v$. Show that $\bm p(t)=c\,e^{(\beta\lambda-\mu)t}\bm v$. Based on this, argue that the infection grows if and only if $\beta\lambda_{\max}(A)>\mu$, that is, the epidemic threshold is $\beta_{\rm c}=\mu/\lambda_{\max}(A)$. (If you mastered ODEs in an ODE course, you can completely deduce this condition. However, here, I am not asking that much. Logical argument is fine.)
+\item Figure~\ref{fig:networks} shows four networks with $N=4$ nodes, together with the value of $\lambda_{\max}(A)$ for each of them. Rank the four networks by how easily the disease spreads. Networks (a) and (b) have the same number of nodes and the same number of links. Why does the disease spread more easily on one of them?
+\item Let $\bm x=(1,1,\ldots,1)^{\top}$, the vector all of whose $N$ entries are $1$. Show that
+\[
+\bm x^{\top}\bm x=N
+\qquad\text{and}\qquad
+\bm x^{\top}A\bm x=\sum_{i=1}^{N}\sum_{j=1}^{N}A_{ij}=N\langle k\rangle ,
+\]
+Here, the degree $k_i$ of node $i$ is the number of neighbors of node $i$, that is, the number of other nodes to which node $i$ is directly connected by an edge (i.e., in a lay term, the number of friends/neighbors), which is given by $k_i=\sum_{j=1}^{N}A_{ij}$. The average degree is the average of the degree over all the nodes,
+\[
+\langle k\rangle=\frac{1}{N}\sum_{i=1}^{N}k_i .
+\]
+For example, in the star network in Figure~\ref{fig:networks}(b), the central node has degree $3$ and each of the three leaves has degree $1$, so $\langle k\rangle=(3+1+1+1)/4=1.5$. (Hint: summing row $i$ of $A$ gives $k_i$.)
+\item For a symmetric matrix $A$, it is known that
+\[
+\lambda_{\max}(A)=\max_{\bm x\neq \bm 0}\frac{\bm x^{\top}A\bm x}{\bm x^{\top}\bm x} .
+\]
+Using this fact and your answer to (c), show that $\lambda_{\max}(A)\ge\langle k\rangle$ for every network. For which of the four networks in Figure~\ref{fig:networks} does the equality hold? What do these networks have in common?
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/homework/hw3-networks.png}
+\end{center}
+\caption{Problem 3. Four contact networks with $N=4$ nodes, and the largest eigenvalue of each adjacency matrix. Networks (a) and (b) have three links each; (c) has four and (d) has six.}
+\label{fig:networks}
+\end{figure}
+
+\subsection*{Problem 4. Where do people pile up in a metapopulation?}
+
+Consider the mobility (diffusion) part of the metapopulation model of the lecture notes,
+\[
+\frac{dN_i}{dt}=-DN_i+D\sum_{j=1}^{\tilde N}\frac{\tilde A_{ji}}{\tilde k_j}N_j,
+\qquad i=1,\ldots,\tilde N,
+\]
+where $N_i(t)$ is the number of individuals in subpopulation $i$, $\tilde A$ is the adjacency matrix of the network of subpopulations, $\tilde k_j=\sum_{\ell}\tilde A_{j\ell}$ is the degree of subpopulation $j$, and $D>0$ is the diffusion rate. There is no infection yet; individuals just move. Use the network in Figure~\ref{fig:metapop}.
+\begin{enumerate}[label=(\alph*)]
+\item Write down $\tilde A$ and the four degrees $\tilde k_i$.
+\item Write down the four ODEs explicitly.
+\item Show that $\sum_{i=1}^{\tilde N}N_i$ is constant in time, for any network. (Hint: sum the ODEs and exchange the order of the two summations.)
+\item Show that $N_i=c\tilde k_i$ (for any constant $c$) is an equilibrium of the model, for any network. Then, for the network of Figure~\ref{fig:metapop} with $N$ individuals in total, give the four equilibrium values.
+\item Interpret the result. If we now let the individuals carry a disease and infect each other within each subpopulation at rate $\beta$ (mass action, as in the lecture notes), which subpopulation would you expect to be the most dangerous, and why?
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.45\textwidth]{figures/homework/hw3-metapop.png}
+\end{center}
+\caption{Problem 4. A metapopulation network with $\tilde N=4$ subpopulations.}
+\label{fig:metapop}
+\end{figure}
+
+\subsection*{Problem 5. Fireflies: entrainment, drift, and the bottleneck}
+
+In the Ermentrout--Rinzel firefly model of the lecture notes, a firefly with natural frequency $\omega$ is driven by a periodic stimulus of frequency $\Omega$:
+\[
+\dot\theta=\omega+A\sin(\Theta-\theta),\qquad \dot\Theta=\Omega,
+\]
+with $A>0$. The phase difference $\phi=\Theta-\theta$ obeys $\dot\phi=\Omega-\omega-A\sin\phi$, which becomes
+\[
+\frac{d\phi}{d\tau}=\mu-\sin\phi,
+\qquad
+\tau=At,
+\qquad
+\mu=\frac{\Omega-\omega}{A}.
+\]
+(Source: this is the firefly model analyzed in Strogatz, Section 4.5, which is based on \hrefc{https://www.doi.org/10.1152/ajpregu.1984.246.1.R102}{Ermentrout and Rinzel, American Journal of Physiology-Regulatory, Integrative and Comparative Physiology, 246, R102--R106 (1984)}. Parts (a)--(d) follow that analysis.)
+\begin{enumerate}[label=(\alph*)]
+\item Assume $0<\mu<1$. Find all equilibria $\phi^*$ on the circle $0\le \phi<2\pi$ and determine their stability. What does the stable equilibrium mean for the firefly, in words? Is the firefly flashing at the same time as the stimulus?
+\item What happens at $\mu=1$? What kind of bifurcation is this? Deduce the range of entrainment in terms of $\Omega$, $\omega$, and $A$.
+\item Assume $\mu>1$. Explain why $\phi(\tau)$ increases forever (phase drift), and explain why the drift is not uniform: where on the circle does the firefly spend most of its time? See Figure~\ref{fig:bottleneck}.
+\item It can be shown (Strogatz, Section 4.3 and Exercise 4.3.2) that for $\mu>1$ one lap around the circle takes
+\[
+T_{\rm drift}=\frac{2\pi}{\sqrt{\mu^2-1}}
+\]
+in the dimensionless time $\tau$. What does this formula give as $\mu\downarrow 1$, and why does that make sense given your answer to (c)?
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/homework/hw3-bottleneck.png}
+\end{center}
+\caption{Problem 5. Phase drift for $\mu=1.1$. Left: $d\phi/d\tau=\mu-\sin\phi$ is positive everywhere but comes close to zero near $\phi=\pi/2$ (shaded). Right: the resulting $\phi(\tau)$ climbs in steps, pausing near $\phi=\pi/2+2\pi k$ (gray lines).}
+\label{fig:bottleneck}
+\end{figure}
+
+\subsection*{Problem 6. Two coupled oscillators}
+
+Consider the two coupled oscillators of the lecture notes,
+\[
+\dot\theta_1=\omega_1+K_1\sin(\theta_2-\theta_1),
+\qquad
+\dot\theta_2=\omega_2+K_2\sin(\theta_1-\theta_2),
+\]
+with $\omega_1,\omega_2>0$ and $K_1,K_2>0$.
+
+(Source: this is the same dynamical system as Eq.~(8.6.1) in Strogatz, Section 8.6, which is also used in Strogatz, Exercise 8.6.2. Parts (a)--(c) follow the phase-locking analysis in Section 8.6. Parts (d) and (e) are not in Strogatz's book, and the questions differ from those of Exercise 8.6.2.)
+\begin{enumerate}[label=(\alph*)]
+\item Let $\phi=\theta_1-\theta_2$ and $\Delta\omega=\omega_1-\omega_2$. Derive the ODE for $\phi$.
+\item Find the condition for a phase-locked solution to exist, find the phase-locked phase difference $\phi^*$, and determine which of the equilibria of the $\phi$ equation is stable. What bifurcation occurs when the condition fails?
+\item Show that in the phase-locked state both oscillators run at the common frequency
+\[
+\omega^*=\frac{K_1\omega_2+K_2\omega_1}{K_1+K_2}.
+\]
+What is $\omega^*$ when $K_1\gg K_2$? Explain the result in words.
+\item Take $\omega_1=1.2$, $\omega_2=1$, and $K_1=K_2=K$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $K=0.2$. Are the two oscillators phase-locked? If so, find the stable phase difference $\phi^*$ and the common frequency $\omega^*$. Which oscillator is ahead of the other?
+\item Let $K=0.05$. What happens to $\phi$ in the long run? Describe in words how the two oscillators behave.
+\item What is the smallest value of $K$ for which the two oscillators can be phase-locked?
+\end{enumerate}
+\item How is this problem related to Problem 5? Which parameter would you set to zero to recover the firefly model, and why?
+\end{enumerate}
+
+\subsection*{Problem 7. What does the order parameter $R$ actually measure?}
+
+In the Kuramoto model
+\[
+\frac{d\theta_i}{dt}=\omega_i+\frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j-\theta_i),
+\qquad i=1,\ldots,N,
+\]
+with $\theta_i\in[0,2\pi)$, the amount of synchrony is measured by the order parameter $R=|z|$, where
+\[
+z=\frac{1}{N}\sum_{j=1}^{N}e^{i\theta_j}.
+\]
+Here $i$ in $e^{i\theta_j}$ is the imaginary unit, $i^2=-1$. (Sorry: $i$ is used both as an index and as the imaginary unit. This is standard but unfortunate.)
+\begin{enumerate}[label=(\alph*)]
+\item Euler's formula says that $e^{i\theta}=\cos\theta+i\sin\theta$ for a real number $\theta$. Using it, compute $e^{i0}$, $e^{i\pi/2}$, $e^{i\pi}$, and $e^{i3\pi/2}$. Then show that $|e^{i\theta}|=1$ for every real $\theta$, where $|x+iy|=\sqrt{x^2+y^2}$. Conclude: what is the set of points $\{e^{i\theta}: 0\le\theta<2\pi\}$ in the complex plane, and where does $e^{i\theta}$ sit on it?
+\item So each oscillator $j$ is represented by a unit vector (an arrow of length $1$) pointing in the direction $\theta_j$, and $z$ is the average of these $N$ arrows: the center of mass of $N$ points placed on the unit circle. With this picture in mind, take $N=2$ and compute $z$ and $R$ for (i) $\theta_1=\theta_2=0$, (ii) $\theta_1=0$, $\theta_2=\pi/2$, and (iii) $\theta_1=0$, $\theta_2=\pi$.
+\item Show that in full synchrony, $\theta_1=\cdots=\theta_N=\theta$, we get $R=1$.
+\item Show that if the phases are equidistant on the circle, $\theta_j=\frac{2\pi j}{N}$ for $j=1,\ldots,N$, then $R=0$. Give two arguments: a short one using symmetry, and an exact one using the formula for a geometric sum, $\sum_{j=0}^{N-1}w^j=\frac{w^N-1}{w-1}$ for $w\neq 1$.
+\item Show that $R$ does not change if all the phases are rotated by the same amount, $\theta_j\mapsto\theta_j+c$ for all $j$. What does this say about what $R$ measures?
+\item A misunderstanding from (d) is that ``$R=0$ means the phases are spread out evenly''. Show that this is wrong, by computing $R$ for $N=4$ with $\theta_1=\theta_2=0$ and $\theta_3=\theta_4=\pi$. Then compute $R$ for $N=4$ with $\theta_1=\theta_2=\theta_3=0$ and $\theta_4=\pi$. Summarize in one sentence what $R=0$ does and does not tell you. Figure~\ref{fig:orderparam} may help.
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/homework/hw3-order-parameter.png}
+\end{center}
+\caption{Problem 7. Four configurations of $N=6$ phases. Blue arrows are the unit vectors $e^{i\theta_j}$ (in panel (a) all six arrows coincide), and the red arrow is their average $z$, whose length is $R$. Panels (b) and (c) have the same $R=0$ but look completely different.}
+\label{fig:orderparam}
+\end{figure}
+
+\subsection*{Problem 8. A firefly that charges up slowly and resets quickly}
+
+(Source: inspired by Strogatz, Exercises 4.5.1 and 4.5.2, which replace the sine in the firefly model by a symmetric triangle wave and by a general smooth function, respectively. The response function and the questions here are different.)
+
+The sine in the firefly model of Problem 5 is a modeling choice. Here we consider a firefly whose response to the stimulus is asymmetric: as the phase difference grows, the response builds up slowly over most of the cycle, and then it drops back quickly. Keep the model
+\[
+\dot\theta=\omega+Af(\Theta-\theta),
+\qquad
+\dot\Theta=\Omega,
+\]
+so that, with $\tau=At$ and $\mu=\frac{\Omega-\omega}{A}$ as in Problem 5, the phase difference $\phi=\Theta-\theta$ obeys
+\[
+\frac{d\phi}{d\tau}=\mu-f(\phi).
+\]
+Take $f$ to be the piecewise linear ``sawtooth-like'' function
+\[
+f(\phi)=
+\begin{cases}
+-1+\dfrac{4\phi}{3\pi}, & 0\le\phi\le\dfrac{3\pi}{2},\\[0.8em]
+7-\dfrac{4\phi}{\pi}, & \dfrac{3\pi}{2}\le\phi\le 2\pi,
+\end{cases}
+\]
+extended periodically outside this interval, so that $f(\phi+2\pi)=f(\phi)$. Figure~\ref{fig:sawtooth}(a) shows $f$ together with $\sin\phi$.
+\begin{enumerate}[label=(\alph*)]
+\item Sketch $f(\phi)$ for $0\le\phi\le 2\pi$ without looking at the figure, and list two ways in which it differs from $\sin\phi$. What are the largest and the smallest values of $f$?
+\item Assume $0<\mu<1$. Find all equilibria of $\frac{d\phi}{d\tau}=\mu-f(\phi)$ on the circle and determine their stability. Then give the range of entrainment, first in terms of $\mu$ and then in terms of $\Omega$, $\omega$, and $A$. Is it the same as that for the sine in Problem 5?
+\item Suppose that the firefly's natural frequency equals the stimulus frequency, $\omega=\Omega$ (so $\mu=0$). Find the stable phase difference $\phi^*$. Does the firefly flash at the same time as the stimulus, as it does in the sine model?
+\item Assume $\mu>1$, so that the phase drifts. Show by direct integration that one lap around the circle takes
+\[
+T_{\rm drift}=\int_{0}^{2\pi}\frac{d\phi}{\mu-f(\phi)}
+=\pi\ln\frac{\mu+1}{\mu-1}
+\]
+in the dimensionless time $\tau$. (Hints: why is the time for a lap given by this integral? Split the integral at $\phi=\frac{3\pi}{2}$. This is not what I covered in class, so this question is a bit advanced and for those interested in deeper math than I taught in class.)
+\item Compare the behavior of $T_{\rm drift}$ as $\mu$ decreases to the edge of the entrainment range, $\mu=1$, in the two models; see Figure~\ref{fig:sawtooth}(b). For the sine, $T_{\rm drift}=\frac{2\pi}{\sqrt{\mu^2-1}}$ blows up like $(\mu-1)^{-1/2}$ as $\mu\downarrow 1$, whereas here it blows up much more slowly. Explain the difference by looking at how $\mu-f(\phi)$ behaves near the bottleneck, i.e., near the maximum of $f$, in each case.
+\item Summarize: which conclusions of Problem 5 are robust to the choice of the response function, and which are not?
+\end{enumerate}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/homework/hw3-sawtooth.png}
+\end{center}
+\caption{Problem 8. (a) The asymmetric response function $f(\phi)$ and, for comparison, $\sin\phi$. Both range from $-1$ to $1$. (b) The drift period $T_{\rm drift}$ as a function of $\mu$ for the two response functions. Both curves diverge at the edge of the entrainment range, $\mu=1$ (dotted vertical line), but at different rates.}
+\label{fig:sawtooth}
+\end{figure}
+\newpage
+
+\section*{Solutions}
+
+\subsection*{Solution to Problem 1}
+
+\begin{enumerate}[label=(\alph*)]
+\item Substituting $S=1-I$ gives
+\[
+\frac{dI}{dt}
+=\beta(1-I)I-\mu I
+=(\beta-\mu)I-\beta I^2.
+\]
+When $\beta\ne\mu$, this can be written in the logistic form
+\[
+\frac{dI}{dt}
+=(\beta-\mu)I
+\left(1-\frac{I}{(\beta-\mu)/\beta}\right).
+\]
+Thus the effective growth rate and formal carrying capacity are
+\[
+\boxed{r=\beta-\mu,\qquad
+K=\frac{\beta-\mu}{\beta}=1-\frac{\mu}{\beta}.}
+\]
+The carrying capacity is positive, and hence biologically meaningful, only
+when $\beta>\mu$. If $\beta=\mu$, then $I'=-\beta I^2$, so the disease still
+decays, but not exponentially.
+
+\item Let
+\[
+f(I)=(\beta-\mu)I-\beta I^2
+=I\left[(\beta-\mu)-\beta I\right].
+\]
+The equilibria are
+\[
+\boxed{I=0,\qquad I^*=1-\frac{\mu}{\beta}.}
+\]
+Since
+\[
+f'(I)=(\beta-\mu)-2\beta I,
+\]
+we have
+\[
+f'(0)=\beta-\mu,
+\qquad
+f'(I^*)=-(\beta-\mu).
+\]
+Therefore,
+\begin{itemize}[leftmargin=1.5em]
+\item If $\beta>\mu$, then $I=0$ is unstable and
+\[
+I^*=1-\frac{\mu}{\beta}\in(0,1)
+\]
+is asymptotically stable.
+\item If $\beta<\mu$, then $I=0$ is asymptotically stable and $I^*<0$, so
+the second equilibrium is not biologically meaningful.
+\item If $\beta=\mu$, the two equilibria coincide at $I=0$, and
+\[
+I'=-\beta I^2.
+\]
+For biologically relevant initial conditions $I(0)\ge0$, solutions converge
+to $0$, although the linearization is inconclusive because $f'(0)=0$.
+\end{itemize}
+Thus the positive endemic equilibrium is biologically meaningful exactly
+when
+\[
+\boxed{\beta>\mu.}
+\]
+On the full real line, the two equilibrium branches exchange stability at
+$\beta=\mu$, giving a transcritical bifurcation. On the biological state
+space, the negative branch is inadmissible.
+
+\item Vaccinated individuals are permanently removed from the susceptible
+and infectious classes, so
+\[
+S+I=1-v,\qquad S=1-v-I.
+\]
+Hence
+\[
+\frac{dI}{dt}
+=\beta(1-v-I)I-\mu I
+=\left[\beta(1-v)-\mu\right]I-\beta I^2.
+\]
+The disease-free equilibrium is stable when
+\[
+\beta(1-v)-\mu<0.
+\]
+At equality, the equation becomes $I'=-\beta I^2$, so the disease also dies
+out, although only algebraically. Therefore, the complete condition for
+$I(t)\to0$ is
+\[
+\boxed{\beta(1-v)\le\mu,}
+\]
+or equivalently,
+\[
+\boxed{v\ge 1-\frac{\mu}{\beta}.}
+\]
+If one specifically requires exponential decay near $I=0$, the inequality
+must be strict.
+
+\item With
+\[
+R_0=\frac{\beta}{\mu},
+\]
+the threshold is
+\[
+\boxed{v_{\rm c}=1-\frac{1}{R_0}}
+\]
+when $R_0>1$. More generally, because vaccination is unnecessary if
+$R_0\le1$, one may write
+\[
+\boxed{v_{\rm c}=\max\left\{0,1-\frac{1}{R_0}\right\}.}
+\]
+For the three examples,
+\[
+\begin{array}{l|c|c}
+\text{disease} & R_0 & v_{\rm c}=1-1/R_0\\\hline
+\text{seasonal influenza} & 1.3 &
+1-\frac{1}{1.3}\approx0.231\quad(23.1\%)\\
+\text{COVID-19, original strain} & 3 &
+1-\frac13=\frac23\approx0.667\quad(66.7\%)\\
+\text{measles} & 15 &
+1-\frac1{15}=\frac{14}{15}\approx0.933\quad(93.3\%)
+\end{array}
+\]
+These values are predictions of this idealized homogeneous-mixing model
+with a perfectly effective, permanent vaccine.
+
+\item For a positive endemic equilibrium, set the right-hand side equal to
+zero and divide by $I>0$:
+\[
+\beta(1-v-I)-\mu=0.
+\]
+Thus
+\[
+\boxed{I^*=1-v-\frac{\mu}{\beta}=v_{\rm c}-v.}
+\]
+This equilibrium is positive exactly when $v<v_{\rm c}$. As
+$v\uparrow v_{\rm c}$,
+\[
+I^*=v_{\rm c}-v\downarrow0.
+\]
+For $v\ge v_{\rm c}$, the biologically relevant equilibrium is the
+disease-free state $I^*=0$.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 2}
+
+\begin{enumerate}[label=(\alph*)]
+\item In
+\[
+\frac{ds}{dt}=b-\beta si-bs,
+\]
+the terms have the following meanings:
+\begin{itemize}[leftmargin=1.5em]
+\item $+b$ is the inflow of newborn individuals. Since the total population
+fraction is $1$ and all newborns are susceptible, the inflow is $b\cdot1=b$.
+\item $-\beta si$ is the loss of susceptible individuals through infection.
+\item $-bs$ is the loss of susceptible individuals through death.
+\end{itemize}
+Thus $b$ appears twice because births and deaths are distinct processes:
+births add susceptible individuals from the entire population, while deaths
+remove susceptible individuals in proportion to the susceptible fraction.
+
+In
+\[
+\frac{di}{dt}=\beta si-(\mu+b)i,
+\]
+the term $\beta si$ is the inflow caused by infection. An infectious
+individual leaves the infectious class either by recovery, at rate $\mu$,
+or by death, at rate $b$. Therefore, the total rate of leaving the infectious
+class is $\mu+b$.
+
+\item Since
+\[
+\frac{di}{dt}
+=i\left[\beta s-(\mu+b)\right],
+\]
+an equilibrium must satisfy either $i=0$ or
+\[
+s=\frac{\mu+b}{\beta}.
+\]
+
+If $i=0$, then the $s$ equation gives
+\[
+0=b-bs,
+\]
+so $s=1$. Thus the disease-free equilibrium is
+\[
+\boxed{(s,i)=(1,0).}
+\]
+
+For an endemic equilibrium, $i^*>0$, so
+\[
+s^*=\frac{\mu+b}{\beta}=\frac{1}{R_0},
+\qquad
+R_0=\frac{\beta}{\mu+b}.
+\]
+The $s$ equation gives
+\[
+0=b-\beta s^*i^*-bs^*.
+\]
+Because $\beta s^*=\mu+b$,
+\[
+(\mu+b)i^*=b(1-s^*),
+\]
+and therefore
+\[
+i^*
+=\frac{b}{\mu+b}\left(1-\frac{1}{R_0}\right)
+=\frac{b}{\beta}(R_0-1).
+\]
+Hence
+\[
+\boxed{
+(s^*,i^*)=
+\left(
+\frac{1}{R_0},
+\frac{b}{\beta}(R_0-1)
+\right).
+}
+\]
+This equilibrium is biologically meaningful precisely when
+\[
+\boxed{R_0>1.}
+\]
+
+\item Let
+\[
+f_1(s,i)=b-\beta si-bs,
+\qquad
+f_2(s,i)=\beta si-(\mu+b)i.
+\]
+Then
+\[
+J(s,i)
+=
+\begin{pmatrix}
+-\beta i-b & -\beta s\\
+\beta i & \beta s-(\mu+b)
+\end{pmatrix}.
+\]
+At the endemic equilibrium,
+\[
+\beta s^*=\mu+b
+\]
+and
+\[
+\beta i^*=b(R_0-1).
+\]
+Therefore,
+\[
+J(s^*,i^*)
+=
+\begin{pmatrix}
+-bR_0 & -(\mu+b)\\
+b(R_0-1) & 0
+\end{pmatrix}.
+\]
+Its trace and determinant are
+\[
+\tau=-bR_0<0
+\]
+and
+\[
+\Delta
+=b(\mu+b)(R_0-1)>0
+\]
+when $R_0>1$. Thus both eigenvalues have negative real parts, and
+\[
+\boxed{\text{the endemic equilibrium is asymptotically stable whenever it exists.}}
+\]
+
+\item The characteristic polynomial is
+\[
+\lambda^2-\tau\lambda+\Delta=0,
+\]
+so the eigenvalues are
+\[
+\lambda
+=
+\frac{-bR_0\pm
+\sqrt{b^2R_0^2-4b(\mu+b)(R_0-1)}}{2}.
+\]
+They are complex exactly when
+\[
+b^2R_0^2
+<
+4b(\mu+b)(R_0-1),
+\]
+or equivalently,
+\[
+\boxed{
+bR_0^2<4(\mu+b)(R_0-1).
+}
+\]
+For fixed $R_0>1$, this condition is satisfied when $b/\mu$ is sufficiently
+small. This is the typical regime for a human disease, provided the system
+is not extremely close to the threshold $R_0=1$.
+
+When the eigenvalues are complex, write them as
+\[
+\lambda=\alpha\pm i\omega.
+\]
+Then
+\[
+\alpha=-\frac{bR_0}{2}<0
+\]
+and
+\[
+\omega
+=
+\sqrt{
+b(\mu+b)(R_0-1)-\frac{b^2R_0^2}{4}
+}.
+\]
+Therefore, the exact linearized oscillation period is
+\[
+T
+=
+\frac{2\pi}{
+\sqrt{
+b(\mu+b)(R_0-1)-\frac{b^2R_0^2}{4}
+}
+}.
+\]
+If $b\ll\mu$ and $R_0>1$ is not extremely close to $1$, then the term
+$b^2R_0^2/4$ is small compared with
+$b(\mu+b)(R_0-1)$. Hence
+\[
+\boxed{
+T\approx
+\frac{2\pi}{
+\sqrt{b(\mu+b)(R_0-1)}
+}.
+}
+\]
+The negative real part causes the oscillations to decay, while the
+nonzero imaginary part produces the oscillation.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 3}
+
+\begin{enumerate}[label=(\alph*)]
+\item Suppose
+\[
+A\bm v=\lambda\bm v
+\]
+and
+\[
+\bm p(0)=c\bm v.
+\]
+Consider
+\[
+\bm p(t)=c\,e^{(\beta\lambda-\mu)t}\bm v.
+\]
+Then
+\[
+\frac{d\bm p}{dt}
+=
+c(\beta\lambda-\mu)
+e^{(\beta\lambda-\mu)t}\bm v.
+\]
+On the other hand,
+\[
+(\beta A-\mu I)\bm p
+=
+c\,e^{(\beta\lambda-\mu)t}
+(\beta A\bm v-\mu\bm v)
+=
+c(\beta\lambda-\mu)
+e^{(\beta\lambda-\mu)t}\bm v.
+\]
+Thus
+\[
+\boxed{
+\bm p(t)=c\,e^{(\beta\lambda-\mu)t}\bm v.
+}
+\]
+
+Each eigenmode grows when $\beta\lambda-\mu>0$ and decays when
+$\beta\lambda-\mu<0$. The fastest-growing mode corresponds to the largest
+eigenvalue $\lambda_{\max}(A)$. Therefore the disease-free state is
+linearly unstable when
+\[
+\beta\lambda_{\max}(A)>\mu
+\]
+and linearly stable when
+\[
+\beta\lambda_{\max}(A)<\mu.
+\]
+The threshold is consequently
+\[
+\boxed{
+\beta_{\rm c}
+=
+\frac{\mu}{\lambda_{\max}(A)}.
+}
+\]
+At equality, the linearized dominant mode is neutral, so nonlinear terms
+would be needed to determine the detailed threshold dynamics.
+
+\item A larger value of $\lambda_{\max}(A)$ gives a smaller epidemic
+threshold $\beta_{\rm c}=\mu/\lambda_{\max}(A)$, so it makes disease spread
+more easily. Therefore the order from easiest to hardest is
+\[
+\boxed{
+\text{complete network}
+>
+\text{ring}
+>
+\text{star}
+>
+\text{chain}.
+}
+\]
+Using the eigenvalues shown in the figure, the thresholds are
+\[
+\frac{\mu}{3},
+\qquad
+\frac{\mu}{2},
+\qquad
+\frac{\mu}{\sqrt3},
+\qquad
+\frac{2\mu}{1+\sqrt5},
+\]
+respectively.
+
+Networks (a) and (b) have the same number of nodes and edges, and hence the
+same average degree, but the star has a high-degree hub. Infection reaching
+the hub can be transmitted to all three leaves, and infection from any leaf
+can quickly reach the rest of the network through the hub. This degree
+heterogeneity raises $\lambda_{\max}$ and lowers the epidemic threshold.
+
+\item Since every entry of
+\[
+\bm x=(1,\ldots,1)^\top
+\]
+is equal to $1$,
+\[
+\boxed{
+\bm x^\top\bm x
+=
+\sum_{i=1}^{N}1^2
+=
+N.
+}
+\]
+Also,
+\[
+\bm x^\top A\bm x
+=
+\sum_{i=1}^{N}\sum_{j=1}^{N}
+x_iA_{ij}x_j
+=
+\sum_{i=1}^{N}\sum_{j=1}^{N}A_{ij}.
+\]
+The sum of row $i$ is the degree $k_i$, so
+\[
+\sum_{i=1}^{N}\sum_{j=1}^{N}A_{ij}
+=
+\sum_{i=1}^{N}k_i
+=
+N\langle k\rangle.
+\]
+Therefore
+\[
+\boxed{
+\bm x^\top A\bm x=N\langle k\rangle.
+}
+\]
+
+\item By the Rayleigh quotient formula,
+\[
+\lambda_{\max}(A)
+=
+\max_{\bm y\ne\bm0}
+\frac{\bm y^\top A\bm y}{\bm y^\top\bm y}.
+\]
+Evaluating the quotient at
+\[
+\bm y=\bm x=(1,\ldots,1)^\top
+\]
+gives
+\[
+\lambda_{\max}(A)
+\ge
+\frac{\bm x^\top A\bm x}{\bm x^\top\bm x}
+=
+\frac{N\langle k\rangle}{N}.
+\]
+Hence
+\[
+\boxed{
+\lambda_{\max}(A)\ge\langle k\rangle.
+}
+\]
+
+For the four networks in the figure, equality holds for the ring and the
+complete network:
+\[
+\boxed{
+\lambda_{\max}=\langle k\rangle
+\quad\text{for the ring and complete network.}
+}
+\]
+Both are regular networks: every node has the same degree. Indeed, for a
+regular graph of degree $k$,
+\[
+A\bm x=k\bm x,
+\]
+so $k$ is an eigenvalue, and for a nonnegative adjacency matrix it is the
+largest eigenvalue.
+
+Conversely, for an undirected simple graph, equality in the displayed
+Rayleigh-quotient bound implies that $\bm x$ is a maximizing eigenvector,
+so
+\[
+A\bm x=\lambda_{\max}\bm x.
+\]
+The entries of $A\bm x$ are the node degrees, and therefore all degrees must
+be equal. Thus, in this setting, equality holds exactly for regular graphs.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 4}
+
+\begin{enumerate}[label=(\alph*)]
+\item The edges are
+\[
+1-2,\qquad 1-3,\qquad 2-3,\qquad 3-4.
+\]
+Therefore
+\[
+\tilde A
+=
+\begin{pmatrix}
+0&1&1&0\\
+1&0&1&0\\
+1&1&0&1\\
+0&0&1&0
+\end{pmatrix},
+\]
+and the degrees are
+\[
+\boxed{
+\tilde k_1=2,\qquad
+\tilde k_2=2,\qquad
+\tilde k_3=3,\qquad
+\tilde k_4=1.
+}
+\]
+
+\item Substituting the adjacency matrix and degrees into
+\[
+\frac{dN_i}{dt}
+=
+-DN_i
++
+D\sum_{j=1}^{4}
+\frac{\tilde A_{ji}}{\tilde k_j}N_j
+\]
+gives
+\[
+\boxed{
+\begin{aligned}
+\frac{dN_1}{dt}
+&=
+-DN_1
++
+D\left(\frac{N_2}{2}+\frac{N_3}{3}\right),\\
+\frac{dN_2}{dt}
+&=
+-DN_2
++
+D\left(\frac{N_1}{2}+\frac{N_3}{3}\right),\\
+\frac{dN_3}{dt}
+&=
+-DN_3
++
+D\left(\frac{N_1}{2}+\frac{N_2}{2}+N_4\right),\\
+\frac{dN_4}{dt}
+&=
+-DN_4
++
+D\frac{N_3}{3}.
+\end{aligned}
+}
+\]
+
+\item Summing over all subpopulations,
+\[
+\frac{d}{dt}\sum_{i=1}^{\tilde N}N_i
+=
+-D\sum_{i=1}^{\tilde N}N_i
++
+D\sum_{i=1}^{\tilde N}
+\sum_{j=1}^{\tilde N}
+\frac{\tilde A_{ji}}{\tilde k_j}N_j.
+\]
+Exchange the order of summation in the second term:
+\[
+\sum_{i=1}^{\tilde N}
+\sum_{j=1}^{\tilde N}
+\frac{\tilde A_{ji}}{\tilde k_j}N_j
+=
+\sum_{j=1}^{\tilde N}
+\frac{N_j}{\tilde k_j}
+\sum_{i=1}^{\tilde N}\tilde A_{ji}.
+\]
+Because
+\[
+\sum_{i=1}^{\tilde N}\tilde A_{ji}=\tilde k_j,
+\]
+this becomes
+\[
+\sum_{j=1}^{\tilde N}N_j.
+\]
+Therefore the two terms cancel:
+\[
+\boxed{
+\frac{d}{dt}\sum_{i=1}^{\tilde N}N_i=0.
+}
+\]
+Thus the total population is conserved.
+
+\item Substitute
+\[
+N_j=c\tilde k_j.
+\]
+Then
+\[
+-DN_i
++
+D\sum_j
+\frac{\tilde A_{ji}}{\tilde k_j}N_j
+=
+-Dc\tilde k_i
++
+Dc\sum_j\tilde A_{ji}.
+\]
+For an undirected network,
+\[
+\sum_j\tilde A_{ji}=\tilde k_i,
+\]
+so the right-hand side is zero. Therefore
+\[
+\boxed{
+N_i=c\tilde k_i
+}
+\]
+is an equilibrium.
+
+For the network in the figure,
+\[
+\sum_{i=1}^{4}\tilde k_i=2+2+3+1=8.
+\]
+If the total population is $N$, then
+\[
+N
+=
+\sum_iN_i
+=
+c\sum_i\tilde k_i
+=
+8c,
+\]
+so
+\[
+c=\frac{N}{8}.
+\]
+Hence
+\[
+\boxed{
+N_1=\frac{N}{4},\qquad
+N_2=\frac{N}{4},\qquad
+N_3=\frac{3N}{8},\qquad
+N_4=\frac{N}{8}.
+}
+\]
+
+\item The equilibrium population of a subpopulation is proportional to its
+degree. A highly connected subpopulation receives travelers through many
+links, and therefore contains more individuals at equilibrium.
+
+Subpopulation $3$ is expected to be the most dangerous. It has the largest
+equilibrium population and the largest number of travel connections. Under
+the unnormalized mass-action infection term $\beta S_iI_i$, if two
+subpopulations have the same susceptible and infectious fractions, then the
+number of new infections is proportional to the square of the local
+population size. Since subpopulation $3$ has three times the equilibrium
+population of subpopulation $4$, it would produce nine times as many new
+infections under those equal-fraction assumptions. It can also export
+infectious individuals directly to all three other subpopulations.
+
+Thus subpopulation $3$ can both generate many infections locally and
+distribute them efficiently through the network.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 5}
+
+\begin{enumerate}[label=(\alph*)]
+\item Equilibria satisfy
+\[
+\sin\phi^*=\mu.
+\]
+For $0<\mu<1$, there are two equilibria on
+$0\le\phi<2\pi$:
+\[
+\boxed{
+\phi_1^*=\arcsin\mu,
+\qquad
+\phi_2^*=\pi-\arcsin\mu.
+}
+\]
+Let
+\[
+g(\phi)=\mu-\sin\phi.
+\]
+Then
+\[
+g'(\phi)=-\cos\phi.
+\]
+At the first equilibrium,
+\[
+g'(\phi_1^*)
+=
+-\sqrt{1-\mu^2}<0,
+\]
+so $\phi_1^*$ is asymptotically stable. At the second,
+\[
+g'(\phi_2^*)
+=
++\sqrt{1-\mu^2}>0,
+\]
+so $\phi_2^*$ is unstable.
+
+At the stable equilibrium, the phase difference
+\[
+\phi=\Theta-\theta
+\]
+is constant. Therefore
+\[
+\dot\phi=\dot\Theta-\dot\theta=0,
+\]
+so
+\[
+\dot\theta=\dot\Theta=\Omega.
+\]
+The firefly is entrained: it flashes with the same frequency as the
+stimulus. However, it does not generally flash at exactly the same time.
+Because
+\[
+\phi_1^*=\arcsin\mu>0,
+\]
+the firefly has a constant phase lag behind the stimulus.
+
+\item At $\mu=1$, the two equilibria merge at
+\[
+\phi^*=\frac{\pi}{2}.
+\]
+There,
+\[
+g\left(\frac{\pi}{2}\right)=0,
+\qquad
+g'\left(\frac{\pi}{2}\right)=0.
+\]
+For $\mu<1$ there are two equilibria, whereas for $\mu>1$ there are none.
+Thus
+\[
+\boxed{
+\text{a saddle-node bifurcation occurs at }\mu=1.
+}
+\]
+Similarly, another saddle-node threshold occurs at $\mu=-1$.
+
+An equilibrium exists when
+\[
+|\mu|\le1.
+\]
+Since
+\[
+\mu=\frac{\Omega-\omega}{A},
+\]
+the closed locking threshold is
+\[
+\boxed{
+|\Omega-\omega|\le A.
+}
+\]
+Equivalently,
+\[
+\boxed{
+\omega-A\le\Omega\le\omega+A.
+}
+\]
+For
+\[
+|\Omega-\omega|<A,
+\]
+there is an asymptotically stable phase-locked state. At equality, the
+equilibrium is nonhyperbolic and is attracting from only one side on the
+circle; this is the threshold of robust entrainment.
+
+\item If $\mu>1$, then
+\[
+\frac{d\phi}{d\tau}
+=
+\mu-\sin\phi
+\ge
+\mu-1>0.
+\]
+Therefore $\phi$ always increases, so there is no phase-locked equilibrium.
+Modulo $2\pi$, the phase difference repeatedly travels around the circle:
+this is phase drift.
+
+The drift is not uniform because the speed depends on $\phi$. It is smallest
+when $\sin\phi$ is largest, namely near
+\[
+\boxed{
+\phi=\frac{\pi}{2}\pmod{2\pi}.
+}
+\]
+There the speed is
+\[
+\mu-1,
+\]
+which is small when $\mu$ is just above $1$. Thus the firefly spends most of
+its time near $\phi=\pi/2$ and moves more rapidly through the rest of the
+circle. This slow region is the bottleneck left by the destroyed
+equilibria.
+
+\item The drift period is
+\[
+T_{\rm drift}
+=
+\frac{2\pi}{\sqrt{\mu^2-1}}.
+\]
+As $\mu\downarrow1$,
+\[
+\mu^2-1
+=
+(\mu-1)(\mu+1)
+\sim
+2(\mu-1),
+\]
+so
+\[
+T_{\rm drift}
+\sim
+\frac{2\pi}{\sqrt{2(\mu-1)}}.
+\]
+Therefore
+\[
+\boxed{
+T_{\rm drift}\to\infty
+\qquad\text{as}\qquad
+\mu\downarrow1.
+}
+\]
+This makes sense because the bottleneck becomes slower and slower. At
+$\mu=1$, the trajectory reaches the nonhyperbolic equilibrium only
+asymptotically and does not complete another lap.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 6}
+
+\begin{enumerate}[label=(\alph*)]
+\item Let
+\[
+\phi=\theta_1-\theta_2,
+\qquad
+\Delta\omega=\omega_1-\omega_2.
+\]
+Then
+\[
+\dot\phi
+=
+\dot\theta_1-\dot\theta_2.
+\]
+Using
+\[
+\sin(\theta_2-\theta_1)
+=
+-\sin(\theta_1-\theta_2)
+=
+-\sin\phi,
+\]
+we obtain
+\[
+\begin{aligned}
+\dot\phi
+&=
+\omega_1-\omega_2
++K_1\sin(\theta_2-\theta_1)
+-K_2\sin(\theta_1-\theta_2)\\
+&=
+\Delta\omega
+-(K_1+K_2)\sin\phi.
+\end{aligned}
+\]
+Thus
+\[
+\boxed{
+\dot\phi
+=
+\Delta\omega-(K_1+K_2)\sin\phi.
+}
+\]
+
+\item A phase-locked solution corresponds to an equilibrium of the
+$\phi$ equation:
+\[
+\Delta\omega-(K_1+K_2)\sin\phi^*=0.
+\]
+Therefore
+\[
+\sin\phi^*
+=
+\frac{\Delta\omega}{K_1+K_2}.
+\]
+Such an equilibrium exists if and only if
+\[
+\boxed{
+|\Delta\omega|\le K_1+K_2.
+}
+\]
+For strict inequality, there are two equilibria:
+\[
+\phi_{\rm s}^*
+=
+\arcsin\left(
+\frac{\Delta\omega}{K_1+K_2}
+\right),
+\]
+chosen in $[-\pi/2,\pi/2]$, and
+\[
+\phi_{\rm u}^*
+=
+\pi-\phi_{\rm s}^*
+\pmod{2\pi}.
+\]
+
+If
+\[
+g(\phi)
+=
+\Delta\omega-(K_1+K_2)\sin\phi,
+\]
+then
+\[
+g'(\phi)=-(K_1+K_2)\cos\phi.
+\]
+Thus the equilibrium with $\cos\phi^*>0$ is asymptotically stable, and the
+one with $\cos\phi^*<0$ is unstable.
+
+At
+\[
+|\Delta\omega|=K_1+K_2,
+\]
+the equilibria merge in a saddle-node bifurcation. Beyond this threshold,
+the phase difference drifts.
+
+\item In a phase-locked state, $\phi$ is constant, so
+\[
+\dot\theta_1=\dot\theta_2=\omega^*.
+\]
+Using
+\[
+\sin\phi^*
+=
+\frac{\omega_1-\omega_2}{K_1+K_2}
+\]
+in the second oscillator equation,
+\[
+\begin{aligned}
+\omega^*
+&=
+\omega_2+K_2\sin\phi^*\\
+&=
+\omega_2
++
+K_2\frac{\omega_1-\omega_2}{K_1+K_2}\\
+&=
+\boxed{
+\frac{K_1\omega_2+K_2\omega_1}{K_1+K_2}.
+}
+\end{aligned}
+\]
+If $K_1\gg K_2$, then
+\[
+\boxed{
+\omega^*\approx\omega_2.
+}
+\]
+The reason is that $K_1$ measures how strongly oscillator $1$ responds to
+oscillator $2$. If $K_1$ is much larger than $K_2$, oscillator $1$ adjusts
+strongly, while oscillator $2$ adjusts only weakly, so the common frequency
+is close to oscillator $2$'s natural frequency.
+
+\item Here $\Delta\omega=\omega_1-\omega_2=0.2$ and $K_1+K_2=2K$.
+\begin{enumerate}[label=(\roman*)]
+\item With $K=0.2$, we have $K_1+K_2=0.4>0.2=|\Delta\omega|$, so, by (b), the two oscillators are phase-locked. The stable phase difference satisfies
+\[
+\sin\phi^*=\frac{\Delta\omega}{K_1+K_2}=\frac{0.2}{0.4}=\frac{1}{2},
+\qquad\text{so}\qquad
+\boxed{\phi^*=\frac{\pi}{6}}
+\]
+(the root with $\cos\phi^*>0$; the other root, $\frac{5\pi}{6}$, is unstable). By (c),
+\[
+\boxed{\omega^*=\frac{K_1\omega_2+K_2\omega_1}{K_1+K_2}=\frac{0.2\times 1+0.2\times 1.2}{0.4}=1.1.}
+\]
+Because the coupling is symmetric, the common frequency is the average of the two natural frequencies: oscillator 1 slows down and oscillator 2 speeds up by the same amount. Since $\phi^*=\theta_1-\theta_2=\frac{\pi}{6}>0$, oscillator 1 (the one with the larger natural frequency) is ahead of oscillator 2 by $\frac{\pi}{6}$, i.e., by $\frac{1}{12}$ of a cycle.
+\item With $K=0.05$, we have $K_1+K_2=0.1<0.2=|\Delta\omega|$, so there is no equilibrium of the $\phi$ equation. Since
+\[
+\dot\phi=0.2-0.1\sin\phi\ge 0.1>0,
+\]
+$\phi$ increases forever (phase drift). In words, the two oscillators are not phase-locked: oscillator 1 runs faster on average and repeatedly overtakes oscillator 2, by one full cycle every time $\phi$ increases by $2\pi$. The drift is not uniform: it is slowest near $\phi=\frac{\pi}{2}$, where $\sin\phi$ is largest.
+\item Phase locking requires $|\Delta\omega|\le K_1+K_2$, i.e., $0.2\le 2K$. Therefore the smallest value is
+\[
+\boxed{K=0.1.}
+\]
+At $K=0.1$, the stable and unstable equilibria merge at $\phi^*=\frac{\pi}{2}$ (the saddle-node bifurcation found in (b)).
+\end{enumerate}
+
+\item Setting
+\[
+\boxed{K_2=0}
+\]
+makes oscillator $2$ unaffected by oscillator $1$:
+\[
+\dot\theta_2=\omega_2.
+\]
+It therefore acts as an external periodic stimulus. The first oscillator
+obeys
+\[
+\dot\theta_1
+=
+\omega_1+K_1\sin(\theta_2-\theta_1),
+\]
+which is the firefly model with
+\[
+\theta=\theta_1,
+\qquad
+\Theta=\theta_2,
+\qquad
+\omega=\omega_1,
+\qquad
+\Omega=\omega_2,
+\qquad
+A=K_1.
+\]
+Thus Problem 5 is the one-way-coupled limit of the present two-oscillator
+model.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 7}
+
+\begin{enumerate}[label=(\alph*)]
+\item Euler's formula gives
+\[
+e^{i\theta}=\cos\theta+i\sin\theta.
+\]
+Therefore
+\[
+\boxed{
+e^{i0}=1,\qquad
+e^{i\pi/2}=i,\qquad
+e^{i\pi}=-1,\qquad
+e^{i3\pi/2}=-i.
+}
+\]
+Moreover,
+\[
+|e^{i\theta}|
+=
+\sqrt{\cos^2\theta+\sin^2\theta}
+=
+1.
+\]
+Hence
+\[
+\boxed{
+\{e^{i\theta}:0\le\theta<2\pi\}
+\text{ is the unit circle in the complex plane.}
+}
+\]
+The point $e^{i\theta}$ is the point on the unit circle at angle $\theta$
+from the positive real axis.
+
+\item For $N=2$,
+\[
+z=\frac12\left(e^{i\theta_1}+e^{i\theta_2}\right).
+\]
+
+\begin{enumerate}[label=(\roman*)]
+\item If $\theta_1=\theta_2=0$, then
+\[
+z=\frac12(1+1)=1,
+\qquad
+\boxed{R=1.}
+\]
+
+\item If $\theta_1=0$ and $\theta_2=\pi/2$, then
+\[
+z=\frac12(1+i),
+\]
+so
+\[
+R
+=
+\sqrt{\left(\frac12\right)^2+\left(\frac12\right)^2}
+=
+\boxed{\frac{1}{\sqrt2}.}
+\]
+
+\item If $\theta_1=0$ and $\theta_2=\pi$, then
+\[
+z=\frac12(1-1)=0,
+\qquad
+\boxed{R=0.}
+\]
+\end{enumerate}
+
+\item If
+\[
+\theta_1=\cdots=\theta_N=\theta,
+\]
+then
+\[
+z
+=
+\frac1N
+\sum_{j=1}^{N}e^{i\theta}
+=
+e^{i\theta}.
+\]
+Therefore
+\[
+\boxed{
+R=|z|=|e^{i\theta}|=1.
+}
+\]
+
+\item \textbf{Symmetry argument.}
+The points
+\[
+e^{2\pi ij/N},
+\qquad j=1,\ldots,N,
+\]
+are the vertices of a regular $N$-gon centered at the origin. Their vector
+sum is therefore zero by rotational symmetry, so
+\[
+z=0
+\qquad\text{and}\qquad
+\boxed{R=0.}
+\]
+
+\textbf{Geometric-sum argument.}
+Let
+\[
+w=e^{2\pi i/N}.
+\]
+Then
+\[
+e^{i\theta_j}=w^j.
+\]
+Since $w^N=1$ and $w\ne1$ for $N\ge2$,
+\[
+\sum_{j=1}^{N}w^j
+=
+w\sum_{j=0}^{N-1}w^j
+=
+w\frac{w^N-1}{w-1}
+=
+0.
+\]
+Hence
+\[
+z
+=
+\frac1N\sum_{j=1}^{N}w^j
+=
+0,
+\]
+and therefore
+\[
+\boxed{R=0.}
+\]
+
+\item If every phase is shifted by the same amount $c$, then
+\[
+\begin{aligned}
+z_{\rm new}
+&=
+\frac1N
+\sum_{j=1}^{N}e^{i(\theta_j+c)}\\
+&=
+e^{ic}
+\frac1N
+\sum_{j=1}^{N}e^{i\theta_j}\\
+&=
+e^{ic}z.
+\end{aligned}
+\]
+Therefore
+\[
+R_{\rm new}
+=
+|z_{\rm new}|
+=
+|e^{ic}||z|
+=
+|z|
+=
+R.
+\]
+Thus
+\[
+\boxed{
+R\text{ is unchanged by a common rotation of all phases.}
+}
+\]
+It measures the relative concentration or coherence of the phases, not
+their absolute location on the circle. The argument of $z$, when $z\ne0$,
+gives the corresponding mean phase.
+
+\item If
+\[
+\theta_1=\theta_2=0,
+\qquad
+\theta_3=\theta_4=\pi,
+\]
+then
+\[
+z
+=
+\frac14(1+1-1-1)
+=
+0,
+\]
+so
+\[
+\boxed{R=0.}
+\]
+The phases are not evenly spread around the circle; instead they form two
+equal, opposite clusters.
+
+If
+\[
+\theta_1=\theta_2=\theta_3=0,
+\qquad
+\theta_4=\pi,
+\]
+then
+\[
+z
+=
+\frac14(1+1+1-1)
+=
+\frac12,
+\]
+so
+\[
+\boxed{R=\frac12.}
+\]
+
+Thus, $R=0$ means that the unit vectors cancel exactly, but it does not
+specify how the phases are arranged.
+The phases may be uniformly distributed, divided into balanced opposite clusters,
+or arranged in many other ways. When $z=0$, the order-parameter mean phase
+$\arg z$ is undefined.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Solution to Problem 8}
+
+\begin{enumerate}[label=(\alph*)]
+\item On $0\le\phi\le\frac{3\pi}{2}$, the graph is a straight line rising from $f(0)=-1$ to $f(\frac{3\pi}{2})=1$, with slope $\frac{4}{3\pi}$. On $\frac{3\pi}{2}\le\phi\le 2\pi$, it is a straight line falling from $1$ back to $f(2\pi)=-1$, with slope $-\frac{4}{\pi}$. Therefore
+\[
+\boxed{
+\max f=1 \ \text{at}\ \phi=\tfrac{3\pi}{2},
+\qquad
+\min f=-1 \ \text{at}\ \phi=0\ (\equiv 2\pi),
+}
+\]
+the same values as for $\sin\phi$.
+
+Two differences from $\sin\phi$:
+\begin{itemize}
+\item $f$ is asymmetric. It rises slowly over three quarters of the cycle and falls quickly over the remaining quarter, whereas the sine rises and falls over half a cycle each.
+\item $f$ has corners at its maximum and minimum, whereas the sine is smooth there.
+\end{itemize}
+(Other acceptable answers: the maximum and minimum are at different places, and $f$ crosses zero at $\phi=\frac{3\pi}{4}$ and $\frac{7\pi}{4}$ instead of $0$ and $\pi$.)
+
+\item Equilibria satisfy $f(\phi^*)=\mu$. Because $-1<0<\mu<1$, there is one solution on each linear piece.
+
+On the rising piece,
+\[
+-1+\frac{4\phi^*}{3\pi}=\mu
+\quad\Longrightarrow\quad
+\phi_{\rm s}^*=\frac{3\pi(1+\mu)}{4}.
+\]
+On the falling piece,
+\[
+7-\frac{4\phi^*}{\pi}=\mu
+\quad\Longrightarrow\quad
+\phi_{\rm u}^*=\frac{(7-\mu)\pi}{4}.
+\]
+Let $g(\phi)=\mu-f(\phi)$, so that $g'(\phi)=-f'(\phi)$. On the rising piece, $g'=-\frac{4}{3\pi}<0$, so $\phi_{\rm s}^*$ is asymptotically stable. On the falling piece, $g'=\frac{4}{\pi}>0$, so $\phi_{\rm u}^*$ is unstable.
+
+As $\mu$ increases to $1$, the two equilibria approach each other and merge at the maximum of $f$, $\phi=\frac{3\pi}{2}$. For $\mu>1$, the line at height $\mu$ no longer meets the graph of $f$, so there is no equilibrium and the phase drifts. (The same happens for $\mu<-1$.) Therefore the range of entrainment is
+\[
+|\mu|\le 1
+\quad\Longleftrightarrow\quad
+\boxed{
+\omega-A\le\Omega\le\omega+A.
+}
+\]
+This is the same as for the sine, because entrainment only requires $\mu$ to lie between the smallest and largest values of the response function, and both functions range from $-1$ to $1$.
+
+\item With $\mu=0$,
+\[
+\boxed{
+\phi^*=\frac{3\pi(1+0)}{4}=\frac{3\pi}{4}.
+}
+\]
+So the phase difference $\Theta-\theta$ is $\frac{3\pi}{4}$, i.e., $\frac{3}{8}$ of a cycle, and the firefly does not flash at the same time as the stimulus; it flashes $\frac{3}{8}$ of a period later. In contrast, in the sine model, $\mu=0$ gives $\sin\phi^*=0$ with the stable root $\phi^*=0$, i.e., perfect unison. The difference arises because the stable equilibrium at $\mu=0$ is where $f$ crosses zero while increasing, and this point is $\phi=0$ for the sine but $\phi=\frac{3\pi}{4}$ for the present $f$.
+
+\item Since $\frac{d\phi}{d\tau}=\mu-f(\phi)>0$ for $\mu>1$, the phase difference increases monotonically. The time needed for $\phi$ to advance by $d\phi$ is $d\tau=\frac{d\phi}{\mu-f(\phi)}$, and adding these up over one lap gives
+\[
+T_{\rm drift}=\int_0^{2\pi}\frac{d\phi}{\mu-f(\phi)}
+=\int_0^{3\pi/2}\frac{d\phi}{\mu+1-\frac{4\phi}{3\pi}}
++\int_{3\pi/2}^{2\pi}\frac{d\phi}{\mu-7+\frac{4\phi}{\pi}}.
+\]
+The first integral is
+\[
+\int_0^{3\pi/2}\frac{d\phi}{\mu+1-\frac{4\phi}{3\pi}}
+=\left[-\frac{3\pi}{4}\ln\left(\mu+1-\frac{4\phi}{3\pi}\right)\right]_0^{3\pi/2}
+=\frac{3\pi}{4}\ln\frac{\mu+1}{\mu-1}.
+\]
+The second integral is
+\[
+\int_{3\pi/2}^{2\pi}\frac{d\phi}{\mu-7+\frac{4\phi}{\pi}}
+=\left[\frac{\pi}{4}\ln\left(\mu-7+\frac{4\phi}{\pi}\right)\right]_{3\pi/2}^{2\pi}
+=\frac{\pi}{4}\ln\frac{\mu+1}{\mu-1}.
+\]
+Adding them,
+\[
+T_{\rm drift}
+=\left(\frac{3\pi}{4}+\frac{\pi}{4}\right)\ln\frac{\mu+1}{\mu-1}
+=\boxed{\pi\ln\frac{\mu+1}{\mu-1}.}
+\]
+
+\item As $\mu\downarrow 1$,
+\[
+T_{\rm drift}=\pi\ln\frac{\mu+1}{\mu-1}\approx\pi\ln\frac{2}{\mu-1},
+\]
+which blows up only logarithmically, much more slowly than $(\mu-1)^{-1/2}$.
+
+In both models, the firefly spends most of each lap near the maximum of the response function, where $\mu-f(\phi)$ is smallest (the bottleneck). For the sine, the maximum is smooth: near $\phi=\frac{\pi}{2}$,
+\[
+\mu-\sin\phi\approx(\mu-1)+\tfrac{1}{2}\left(\phi-\tfrac{\pi}{2}\right)^2,
+\]
+which is flat (quadratic) at the bottom, so $\frac{d\phi}{d\tau}$ stays small over a relatively wide interval of $\phi$. For the present $f$, the maximum is a corner: near $\phi=\frac{3\pi}{2}$, $\mu-f(\phi)$ is V-shaped, i.e., it grows linearly in $|\phi-\frac{3\pi}{2}|$. A V-shaped bottleneck is narrower than a quadratic one, so the firefly gets through it faster, and the drift period diverges more slowly.
+
+\item Robust to the choice of the response function:
+\begin{itemize}
+\item Entrainment occurs if and only if $\mu$ lies between the minimum and the maximum of the response function, so the range of entrainment is determined by these two values only.
+\item Inside this range, there is one stable and one unstable phase-locked state, which merge at the edge of the range.
+\item Outside this range, the phase drifts, the drift is slowest near the maximum of the response function, and the drift period diverges at the edge of the range.
+\end{itemize}
+Not robust:
+\begin{itemize}
+\item The locked phase difference. With the sine, a firefly with $\omega=\Omega$ flashes in unison with the stimulus; with the asymmetric $f$, it lags by $\frac{3}{8}$ of a cycle.
+\item How fast the drift period diverges at the edge of the range: like $(\mu-1)^{-1/2}$ for a smooth maximum, but only logarithmically for a corner.
+\end{itemize}
+\end{enumerate}
+
+\end{document}
+
