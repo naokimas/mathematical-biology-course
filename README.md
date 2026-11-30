@@ -29,15 +29,17 @@ So this repository is incomplete for now. My goal is to share everything eventua
 | 10 | Mathematical ecology | [lecture notes](lecture-notes/) |
 | 11 | Evolutionary game theory | [lecture notes](lecture-notes/) |
 
-| Homework | Covers sections | Shared |
-|---|---|---|
-| HW1 | 2 | not yet |
-| HW2 | 3 | [yes](homework/) |
-| HW3 | 4 and 5 | [yes](homework/) |
-| HW4 | 6 and 7 | [yes](homework/) |
-| HW5 | 9, 10, and 11 | [yes](homework/) |
+All five homework sets are shared in [homework/](homework/).
 
-Several sections, and HW1–HW3, draw on S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd edition (CRC Press, 2015). HW1 is not released for now. I will also post the syllabus later.
+| Homework | Covers sections |
+|---|---|
+| HW1 | 2 |
+| HW2 | 3 |
+| HW3 | 4 and 5 |
+| HW4 | 6 and 7 |
+| HW5 | 9, 10, and 11 |
+
+Several sections, and HW1–HW3, draw on S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd edition (CRC Press, 2015). I will also post the syllabus later.
 
 ## Designed for the AI era
 
