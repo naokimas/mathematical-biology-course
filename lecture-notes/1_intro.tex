@@ -1,0 +1,474 @@
+%\pdfoutput=1
+% \documentclass[12pt,a4paper,superscriptaddress,preprint,longbibliography]{revtex4-1}
+\documentclass[20pt]{extarticle}
+% http://www-math.mit.edu/~psh/amshelp/2.3/template.tex
+\usepackage[dvips]{graphicx}
+
+\usepackage{mathtools}
+
+\usepackage{geometry}
+	\geometry{
+	left=3mm,
+	right=3mm,
+	top=3mm,
+	bottom=9mm,
+	includefoot,
+	footskip=5mm
+	}
+
+\usepackage{amssymb,amsmath}
+
+\renewcommand{\labelitemii}{$\blacktriangleright$}
+
+\usepackage{bm}
+\usepackage{color}
+
+\usepackage{esvect}
+
+\usepackage{supertabular}
+\usepackage{multirow}
+\usepackage{bigstrut}
+
+\usepackage{ulem}
+\newcommand{\del}[1]{\textcolor{red}{\sout{#1}}}
+\newcommand{\ms}[1]{\textcolor{orange}{\bf [Michiko: #1]}}
+\newcommand{\add}[1]{\textcolor{blue}{#1}}
+\newcommand{\addd}[1]{\textcolor{orange}{#1}}
+\newcommand{\naoki}[1]{\textcolor{green}{\bf [Naoki: #1]}}
+\newcommand{\tw}[1]{\textcolor{cyan}{\bf [Takamitsu: #1]}}
+
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hrefc}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\topdir}{../../..}
+
+% Page number: bottom right, small font, on every page (incl. title page).
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\thepage}
+\fancypagestyle{plain}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\renewcommand{\footrulewidth}{0pt}%
+	\fancyfoot[R]{\footnotesize\thepage}%
+}
+
+\sloppy
+
+\begin{document}
+
+\title{MATH 463 Mathematical Biology\\ lecture notes\\
+1. Introduction}
+\date{\today}
+\author{Naoki Masuda}
+
+\maketitle
+
+\begin{itemize}
+\item Icebreaker: Spend a few minutes to chat in groups of 2--3. You will do group projects with some of them!
+	\begin{itemize}
+	\item Major etc.?
+	\item What topics are you interested in studying using math, if any?
+	\item Computing experience (Python, etc.)?
+	\item What do you want to do after the undergraduate study?
+	\item What does mathematical biology mean to you?
+	\end{itemize}
+\end{itemize}
+
+\subsection*{An early mathematical biology modeling}
+
+\begin{figure}[h]
+\begin{center}
+\begin{minipage}{0.52\textwidth}
+\includegraphics[width=\textwidth]{figures/1_intro/kermack-sir-india.png}
+\end{minipage}
+\hspace{0.03\textwidth}
+\begin{minipage}{0.38\textwidth}
+\[
+\left\{
+\begin{aligned}
+\frac{\text{d}x}{\text{d}t} &= -\kappa x y\\[2mm]
+\frac{\text{d}y}{\text{d}t} &= \kappa x y - l y\\[2mm]
+\frac{\text{d}z}{\text{d}t} &= l y
+\end{aligned}
+\right.
+\]
+\end{minipage}
+\caption{Left: death tolls from plague in Bombay from 12/17/1905 to 7/21/1906 (dots: data; curve and circles: model). From \hrefc{https://doi.org/10.1098/rspa.1927.0118}{Kermack \& McKendrick, Proceedings of the Royal Society A (1927)}. The figure is in the public domain in the United States because it was published in 1927. Right: the model used, where $x$, $y$, and $z$ are the numbers of susceptible, infected, and removed individuals.}
+\end{center}
+\end{figure}
+
+\clearpage
+
+\subsection*{Course format}
+
+\begin{itemize}
+\item Lectures.
+	\begin{itemize}
+	\item No attendance taken.
+	\item All lecture videos are recorded (on Canvas).
+	\item Care grades or care learning? You decide. I do not bias you.
+	\end{itemize}
+\item One week for an in-class mini group project (which will prepare you for larger-scale projects).
+\item Two midterm exams during the class meeting time. Dates already announced in the syllabus (on Canvas).
+	\begin{itemize}
+	\item Testing math only.
+	\item Why do I do this?
+	\item No final exam.
+	\end{itemize}
+\item Final group project with a presentation.
+	\begin{itemize}
+	\item Will be done in about three meetings near the final teaching week.
+	\end{itemize}
+\end{itemize}
+
+\subsection*{Grading}
+
+\subsubsection*{Breakdown}
+
+See the syllabus.
+
+\subsubsection*{Conversion to letter grade}
+
+See the syllabus.
+
+\subsection*{Homework}
+
+\begin{itemize}
+\item Released on Wednesdays (not in week 1).
+\item Due 11:59pm the following Wednesday.
+\end{itemize}
+
+\subsection*{Submitting assignments}
+
+\begin{itemize}
+\item Submit all assignments on Gradescope in the pdf format.
+\end{itemize}
+
+\subsection*{Projects}
+
+\begin{itemize}
+\item 2--3 students per group for each one.
+\item A mini project is designed such that most work can be finished during class meetings.
+\item Final project consists of an about 10-page written report and an in-class presentation (10-20 min), probably reporting only the problem, approach, and some progress. Details will follow.
+	\begin{itemize}
+	\item Highest ambition: a research presentation in a conference.
+	\end{itemize}
+\end{itemize}
+
+\subsection*{Services for Students with Disabilities (SSD)}
+
+\begin{itemize}
+\item \hrefc{https://ssd.umich.edu/article/how-to-get-connected}{How to get connected}.
+\item SSD typically recommends accommodations through a Verified Individualized Services and Accommodations (VISA) form.
+\end{itemize}
+
+\subsection*{Assumed pre-requisites}
+
+Take the following VERY seriously.
+
+\begin{itemize}
+\item A differential equations class:
+	\begin{itemize}
+	\item Math 216 -- Introduction to Differential Equations
+	\item Math 286 -- Honors Differential Equations
+	\item Math 316 -- Differential Equations
+	\item Math 404 -- Intermediate Differential Equations
+	\end{itemize}
+\item A linear algebra class:
+	\begin{itemize}
+	\item Math 214 -- Applied Linear Algebra
+	\item Math 217 -- Linear Algebra
+	\item Math 417 -- Matrix Algebra I
+	\item Math 419 -- Linear Spaces and Matrix Theory
+	\item Math 420 -- Advanced Linear Algebra
+	\end{itemize}
+\item Midterm exams account for 20\% of the grade.
+\item Some experience with computer programming (Python, MATLAB, etc., any one of them) is highly desirable while not required. Because this is not a coding course, I do not teach coding in this course.
+	\begin{itemize}
+	\item Q: Coding experiences?
+	\end{itemize}
+\item Not full credit hours if you have taken Math 462 (Math Modeling) before.
+\end{itemize}
+
+\subsection*{Expected learning outcome}
+
+\begin{itemize}
+\item Variety of mathematical models.
+\item Skills of how to formulate them from data/phenomena of your interest.
+	\begin{itemize}
+	\item Including creativity.
+	\end{itemize}
+\item Mathematical and computational skills to analyze mathematical models.
+\item Research writing and communication.
+\item Collaboration and teamwork.
+\item AI skills. Will talk later if I have time.
+\end{itemize}
+
+\noindent\textbf{Questions?}
+
+\subsection*{What is mathematical biology?}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.62\textwidth]{figures/1_intro/Torres2015-modeling-process.jpg}
+\caption{The modeling process in biosciences. Figure 1 of \hrefc{https://doi.org/10.3389/fgene.2015.00354}{Torres \& Santos, Frontiers in Genetics (2015)}, licensed under \hrefc{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{center}
+\end{figure}
+
+\clearpage
+
+\subsubsection*{The modeling cycle}
+
+The previous figure is for biosciences. The same idea applies to mathematical modeling in general.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.75\textwidth]{figures/1_intro/Maass2023-modeling-cycle.png}
+\caption{A modeling cycle. Figure 1 of \hrefc{https://doi.org/10.1007/s11858-022-01440-9}{Maass et al., ZDM -- Mathematics Education (2023)}, which is based on Blum \& Leiss (2007), licensed under \hrefc{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{center}
+\end{figure}
+
+\begin{itemize}
+\item Two worlds: reality and mathematics. We cross the border twice, i.e., (3) and (5).
+\item Let's go around the cycle with the Indian plague example.
+	\begin{itemize}
+	\item (1), (2): People catch plague from others and then recover or die. Ignore age, location, births, etc.
+	\item (3): ODEs for $x$, $y$, and $z$.
+	\item (4): Solve the ODEs (approximately).
+	\item (5): $\frac{\text{d}z}{\text{d}t}$ $\approx$ the number of deaths per unit time (because most cases were fatal).
+	\item (6): Compare it with the recorded death tolls.
+	\end{itemize}
+\item If (6) is not satisfactory, go around again with a different simplification.
+\item Most math courses train you for (4). Modeling needs all the six steps.
+	\begin{itemize}
+	\item Each step needs a different skill. See \hrefc{https://doi.org/10.1007/s10649-021-10104-6}{Cevikbas, Kaiser \& Schukajlow, Educational Studies in Mathematics (2022)} for a review of 75 studies on such skills and how to foster them.
+	\end{itemize}
+\end{itemize}
+
+\subsubsection*{Society}
+
+\begin{itemize}
+\item \hrefc{https://www.smb.org/}{Society for Mathematical Biology} (many subgroups, journal: Bulletin of Mathematical Biology, annual conferences)
+\item \hrefc{https://www.siam.org/get-involved/connect-with-a-community/activity-groups/life-sciences/}{SIAM (Society for Industrial and Applied Mathematics), Life Sciences} (activity group, journal, biannual conferences)
+\end{itemize}
+
+\subsubsection*{There is no single answer to mathematical biology}
+
+\begin{itemize}
+\item Mathematical approaches are so diverse.
+	\begin{itemize}
+	\item There is no single thing called mathematical biology.
+	\end{itemize}
+\item Several problems.
+	\begin{itemize}
+	\item Many textbooks, slides, and lectures on mathematical biology are heavily biased to the instructor's knowledge.
+		\begin{itemize}
+		\item If I do that, it would be network biology.
+		\item I think this is not good as a 400-level course.
+		\end{itemize}
+	\item Another problem: Such courses tend to be traditional and not compatible with the AI era.
+	\item The most dominant approach in mathematical biology (and a mathematical modeling course) is probably ODEs, where the independent variable is time (i.e., $\frac{\text{d}x}{\text{d}t} = \cdots$; recall the Indian plague example above). Next PDEs (Q: Heard of them? What are they?).
+		\begin{itemize}
+		\item Indeed, many biological phenomena are about dynamics.
+		\item But, I think this is too narrow. At least students should be aware.
+		\end{itemize}
+	\end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item Does mathematical biology imply dynamics? $\to$ No. E.g.,
+	\begin{itemize}
+	\item statistical and other curve fitting,
+	\item optimality principle (as in ``mathematical programming''),
+	\item network science,
+	\item decision making theory,
+	\item fitting a distribution to a data cloud.
+	\end{itemize}
+\item Does mathematical biology imply differential equations (or \uline{difference equations})? $\to$ No. E.g.,
+	\begin{itemize}
+	\item stochastic processes,
+	\item statistics,
+	\item networks,
+	\item decision making (or game) theory,
+	\item topological data analysis,
+	\item agent-based models.
+	\end{itemize}
+\item Should the approach be statistically founded if the mathematical modeling is data-driven? $\to$ No, but mathematicians (in a narrower sense) and physicists tend to ignore statistics, and statisticians tend to be rigorous about it. This is only my personal view!
+	\begin{itemize}
+	\item A statistics department course:
+	\hrefc{https://ionides.github.io/531w26/}{STATS 531 / DATASCI 531. Modeling and Analysis of Time Series Data}.
+	\end{itemize}
+\end{itemize}
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.75\textwidth]{figures/1_intro/Chazal2021-cech-rips.jpg}
+\caption{Topological data analysis. Left: the \v{C}ech complex. Right: the Vietoris--Rips complex. Figure 2 of \hrefc{https://doi.org/10.3389/frai.2021.667963}{Chazal \& Michel, Frontiers in Artificial Intelligence (2021)}, licensed under \hrefc{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{center}
+\end{figure}
+
+
+\begin{itemize}
+\item So, what will you learn in this course?
+	\begin{itemize}
+	\item Mostly ODE models (first third to half of the semester).
+	\item Biology/medicine areas: epidemics, ecology, gene regulation, animal behavioral biology, public health, cancer (mid semester).
+	\item AI skills.
+	\item Research project skills.
+	\item network science and evolutionary game theory as non-ODE approaches (last few weeks).
+	\item You learn a bit of many methods and a bit of many biology/medicine applications. You can deepen any of them when you need to.
+	\end{itemize}
+
+\clearpage
+
+\item I omit
+	\begin{itemize}
+	\item PDEs.
+	\item Other non-ODE/PDE approaches: agent-based models, random walks, topological data analysis, ...
+	\item Various other biology/medicine topics where math is used: neuroscience, development, cells, computational psychiatry, ...
+	\item Most of biophysics modeling.
+	\end{itemize}
+\end{itemize}
+
+\subsection*{Data and ML/AI}
+
+\begin{itemize}
+\item Traditionally, there are many mathematical models even when data are not available.
+\item Nowadays, data are increasingly available.
+	\begin{itemize}
+	\item Then, what is the difference between mathematical modeling and ML/AI?\\
+	Why do we need to learn math modeling rather than ML/AI?
+	\ \\
+	\ \\
+		\begin{itemize}
+		\item When data are available but limited in amount.
+		\item Transparency and use of domain knowledge, which would allow manipulation of the model (e.g., control), reducing the complexity of ML models, and enhance education (in a manner complementary to ML/AI).
+		\end{itemize}
+	\end{itemize}
+\item Forward (not data-driven) and backward (data-driven) modeling.
+\item Collaboration with domain experts is very often desirable, but hard.
+	\begin{itemize}
+	\item U-M is traditionally strong on this.
+	\end{itemize}
+\end{itemize}
+
+\subsection*{Some quotes}
+
+\begin{itemize}
+\item All models are wrong, but some are useful. (by George Box)
+\item Everything should be made as simple as possible, but not simpler. (by Albert Einstein)
+\item A model is a lie that helps you see the truth. (by Howard Skipper)
+\end{itemize}
+
+\subsection*{Mathematical modeling in physics}
+
+\begin{itemize}
+\item Newton's second law of motion: $F = m \frac{\text{d}^2x}{\text{d}t^2}$.
+\item Einstein equation: $E = mc^2$.
+\end{itemize}
+
+\[
+\scalebox{2.2}{$\displaystyle \frac{E}{c^2}\, \sqrt{-1}\, \frac{PV}{nR}$}
+\]
+
+\begin{itemize}
+\item \textbf{Question:} Which university?
+\item My personal view on ease of mathematical modeling:\\
+	physics and chemistry $>$ biology $>$ social.
+	\begin{itemize}
+	\item More noise, then more difficult.
+		\begin{itemize}
+		\item Noise means what?
+		\end{itemize}
+	\end{itemize}
+\end{itemize}
+
+\subsection*{AI}
+
+Disclaimer: The following is what I personally think.
+
+Facts (to me):
+\begin{itemize}
+\item It is not just ask questions or coding and they answer that. Much more. Particularly, agentic AI. 
+\item U-M has their versions of commercially famous AI tools, which are better than free versions.
+\item But, strong tools are behind paywalls.
+\item For math modeling, simulations, and analyses, Claude Code (say) does better than most of us.
+\item For math, Chat GPT Pro certainly would do better than most of you (and many or most of math PhD students).
+\item Let me tell my recent experiences.
+\item What are my two departments currently doing?
+\end{itemize}
+
+In my opinion, who would be redundant in future job market (both industry and academia):
+\begin{itemize}
+\item Those who echos what AI says.
+	\begin{itemize}
+	\item Why? $\to$ Your boss would then prefer to work with AI than with you.
+	\item This explains why copying the AI answers is not good for your future.
+	\end{itemize}
+\end{itemize}
+
+Who do I want?
+\begin{itemize}
+\item Those who can use AI (necessary but not sufficient condition),
+\item Those who understand the AI output, think, iterate with AI, and evaluate outcomes.
+	\begin{itemize}
+	\item For this, you need to deep-learn domain sciences (such as math, biology, engineering).
+	\item For this, you need to know basic (but not advanced) coding skills.
+	\item For this, you need to learn how math is applied to (some of) biological questions specifically, in mathematical terms.
+	\end{itemize}
+\item Those who can plan the work, make decisions (what to do and what not to do), and say new ideas.
+	\begin{itemize}
+	\item For this, you need the above three things.
+	\end{itemize}
+\item Those who can communicate with others, including through written reports/emails.	
+	\begin{itemize}
+	\item Otherwise, I would prefer to work with AI.
+	\item Take the project report writing and presentation (in particular, writing) opportunity seriously.
+	\item Group project is one such training, too.
+	\end{itemize}
+\end{itemize}
+
+University education and learning:
+\begin{itemize}
+\item You need to become more useful than AI.
+	\begin{itemize}
+	\item Not easy, but we all try.
+	\end{itemize}
+\item Professional inter-personal (and between human and AI) communication skills are a key. Can be trained through, e.g.,
+	\begin{itemize}	
+	\item group projects,
+	\item going to workshops/conferences and ask questions and do networking
+	\item research projects with professors,
+	\item industrial/research internships.
+	\end{itemize}
+\item Good news:
+	\begin{itemize}
+	\item AI probably accelerates and also deepens your learning.
+	\end{itemize}
+\end{itemize}
+
+So, in this course:
+\begin{itemize}
+\item I will encourage (but not force) you to use AI to accelerate your math learning through HW assignments. This is experimental.
+	\begin{itemize}
+	\item We have two math midterm exams.
+	\end{itemize}
+\item How to use AI for your projects?
+	\begin{itemize}
+	\item I do not have an answer. AI does it great, and you cannot gain that skill in one semester or year.
+	\item But, I will do something. E.g.,
+		\begin{itemize}
+		\item If I give you key research topics for your project, you can AI-search references, mathematical models available, etc. to start from.
+		\item Share AI prompts.
+		\item Share AI answers to your questions and discuss it as a base.
+		\end{itemize}
+	\end{itemize}
+\item Be respectful that nobody knows the answer yet.
+\item If you are primarily interested in grades, not AI things like this, ...
+\end{itemize}
+
+\end{document}
