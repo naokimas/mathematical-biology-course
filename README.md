@@ -17,7 +17,7 @@ So this repository is incomplete for now. My goal is to share everything eventua
 
 | Section | Topic | Shared |
 |---|---|---|
-| 1 | Introduction | not yet |
+| 1 | Introduction | [lecture notes](lecture-notes/) |
 | 2 | One-dimensional ODE models | not yet |
 | 3 | Higher-dimensional ODE models, phase plane, linear stability analysis, and numerical solutions | not yet |
 | 4 | Epidemic dynamics | not yet |
@@ -66,7 +66,7 @@ homework/                         homework sets with solutions (.tex and .pdf)
 homework/figures/homework/        figures used in the homework, with the Python scripts that generate them
 ```
 
-Figures taken from published papers or from Wikimedia Commons are used under their open licenses (CC BY 4.0, CC BY 3.0, CC BY-SA 4.0, or CC0), and each caption names the source, links it, and states its license. Some figures are my own redrawings from publicly available data; their captions cite the data source. Others are my own simulations or drawings inspired by figures in published papers; their captions cite the original figure, and the scripts that generate them are included.
+Figures taken from published papers or from Wikimedia Commons are used under their open licenses (CC BY 4.0, CC BY 3.0, CC BY-SA 4.0, or CC0), and each caption names the source, links it, and states its license. One figure in section 1, published in 1927, is in the public domain in the United States. Some figures are my own redrawings from publicly available data; their captions cite the data source. Others are my own simulations or drawings inspired by figures in published papers; their captions cite the original figure, and the scripts that generate them are included.
 
 To rebuild a PDF, run `pdflatex` on the `.tex` file from within its folder.
 
